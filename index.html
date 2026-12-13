@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siren</title>
+<meta name="description" content="Siren 的个人网站">
+<link rel="preload" as="image" href="assets/bg-dusk.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-nav="light">
+
+<!-- 构成图形共用的纹理与滤镜 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="p-hatch-c" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#efe3c8" stroke-width="1.6"/></pattern>
+  <pattern id="p-dots-c" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="1.9" fill="#efe3c8"/></pattern>
+  <pattern id="p-dots-k" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2.1" fill="#0b0d18"/></pattern>
+  <pattern id="p-check-k" width="48" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#0b0d18"/><rect x="24" y="12" width="24" height="12" fill="#0b0d18"/></pattern>
+  <pattern id="p-stripe-r" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="9" height="16" fill="#c23a1e"/></pattern>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="#/" data-route="home">Siren</a>
+  <nav aria-label="主导航">
+    <a href="#/about" data-route="about">About</a>
+    <a href="#/works" data-route="works">Works</a>
+    <a href="#/journal" data-route="journal">Journal</a>
+    <a href="#/contact" data-route="contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- I · Home -->
+<section class="scene scene--home" id="home" data-nav="light">
+  <div class="scene-inner">
+    <div class="dusk" style="--d:-8"></div>
+    <svg class="cons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:4"><line class="ln" x1="-40" y1="850" x2="1480" y2="170"/><path d="M60 110h170a170 170 0 0 1-170 170z" fill="url(#p-hatch-c)"/><path class="ln" d="M60 110h170a170 170 0 0 1-170 170z"/><circle cx="1040" cy="290" r="128" fill="#c23a1e"/><path class="ln" d="M1171.1 144.3A196 196 0 0 1 1185.7 421.1"/><path class="ln" d="M1187.2 126.5A220 220 0 0 1 1203.5 437.2"/><path class="ln" d="M1203.3 108.7A244 244 0 0 1 1221.3 453.3"/><circle cx="70" cy="340" r="13" fill="#efe3c8"/><circle cx="110" cy="330" r="10" fill="#efe3c8"/><circle cx="150" cy="320" r="7" fill="#efe3c8"/><circle cx="190" cy="310" r="5" fill="#efe3c8"/><circle cx="230" cy="300" r="3" fill="#efe3c8"/><g transform="translate(-70 70) rotate(-24 300 690)"><rect x="60" y="672" width="600" height="34" fill="#0b0d18"/><rect x="200" y="722" width="340" height="7" fill="#efe3c8"/><rect x="676" y="666" width="46" height="46" fill="#c23a1e"/></g><polygon class="ln" points="1220,770 1390,770 1305,624"/><circle cx="1305" cy="770" r="20" fill="#0b0d18"/><g transform="rotate(0 1222 800)"><rect x="1222" y="800" width="22" height="22" fill="#c23a1e" opacity="0.2"/><rect x="1252" y="800" width="22" height="22" fill="#c23a1e" opacity="0.4"/><rect x="1282" y="800" width="22" height="22" fill="#c23a1e" opacity="0.6"/><rect x="1312" y="800" width="22" height="22" fill="#c23a1e" opacity="0.8"/><rect x="1342" y="800" width="22" height="22" fill="#c23a1e" opacity="1"/></g></svg>
+    <div class="mark" style="--d:10">
+      <!-- 单元一：轨道与月亮，位于字后方一层 -->
+      <div class="unit unit-moon">
+        <svg class="ring ring--back" viewBox="-500 -130 1000 260" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="498" ry="128"/></svg>
+        <svg class="ring ring--front" viewBox="-500 -130 1000 260" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="498" ry="128"/></svg>
+        <img class="satellite" src="assets/moon.webp" alt="">
+      </div>
+      <!-- 单元二：被打碎的字标，可拖动旋转 -->
+      <div class="unit unit-type"><i class="blk blk-1"></i><i class="blk blk-2"></i><i class="blk blk-3"></i><i class="blk blk-4"></i><i class="blk blk-5"></i><h1 data-dc="hi">SIREN</h1></div>
+    </div>
+  </div>
+</section>
+
+<!-- II · About -->
+<section class="scene scene--about" id="about" data-nav="ink">
+  <div class="scene-inner">
+    <svg class="cons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:4"><line class="ln" x1="0" y1="700" x2="1440" y2="260"/><g transform="rotate(-17 300 150)"><rect x="70" y="140" width="470" height="20" fill="#0b0d18"/><rect x="70" y="166" width="192" height="24" fill="url(#p-check-k)"/><rect x="556" y="127" width="46" height="46" fill="#c23a1e"/></g><circle cx="560" cy="610" r="84" fill="#c23a1e"/><path class="ln" d="M462.3 574.4A104 104 0 0 1 595.6 512.3"/><path class="ln" d="M445.4 568.3A122 122 0 0 1 601.7 495.4"/><path d="M634 300a46 46 0 0 1 92 0z" fill="#efe3c8" transform="rotate(-17 680 300)"/><circle cx="636" cy="352" r="8.0" fill="#0b0d18"/><polygon points="664.0,360.0 680.0,360.0 672,344.0" fill="#0b0d18"/><rect x="700.0" y="344.0" width="16" height="16" fill="#0b0d18"/><rect x="56" y="548" width="196" height="88" fill="url(#p-dots-k)"/></svg>
+    <div class="about-planet" style="--d:14"><span class="orbitline"></span><svg class="pring pring--back" viewBox="-500 -120 1000 240" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="488" ry="104" class="b1"/><ellipse rx="460" ry="98" class="b2"/><ellipse rx="437" ry="93" class="b3"/><ellipse rx="410" ry="87" class="b4"/></svg><img src="assets/jupiter.webp" alt=""><svg class="pring pring--front" viewBox="-500 -120 1000 240" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="488" ry="104" class="b1"/><ellipse rx="460" ry="98" class="b2"/><ellipse rx="437" ry="93" class="b3"/><ellipse rx="410" ry="87" class="b4"/></svg></div>
+    <img class="about-desert" src="assets/desert.webp" alt="" style="--d:-6">
+    <div class="copy copy--about">
+      <h2 data-dc="hi">你好，<br>我是 <em>Siren</em>。</h2>
+      <p class="note">学生。写 Dalamud 插件，也做逆向。</p>
+    </div>
+  </div>
+</section>
+
+<!-- III · Works -->
+<section class="scene scene--works" id="works" data-nav="light">
+  <div class="scene-inner">
+    <div class="works-hero">
+      <svg class="cons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:4"><rect x="40" y="128" width="10" height="150" fill="#c23a1e"/><rect x="1330" y="250" width="44" height="44" fill="#c23a1e"/><g transform="translate(0 130)"><path class="ln" d="M1349.8 204.0A62 62 0 0 1 1290.0 144.2"/><path class="ln" d="M1349.0 227.9A86 86 0 0 1 1266.1 145.0"/><path class="ln" d="M1348.2 251.9A110 110 0 0 1 1242.1 145.8"/></g><rect x="1150" y="380" width="170" height="14" fill="url(#p-stripe-r)" transform="rotate(-24 1235 387)"/><circle cx="1230" cy="420" r="3" fill="#efe3c8"/><circle cx="1280" cy="409" r="5" fill="#efe3c8"/><circle cx="1330" cy="397" r="7" fill="#efe3c8"/><circle cx="1380" cy="386" r="10" fill="#efe3c8"/><line class="ln" x1="900" y1="0" x2="1440" y2="300"/></svg>
+      <div class="saturn" style="--d:18;--s:.28"><img src="assets/saturn.webp" alt=""></div>
+      <div class="field" style="--d:-10;--s:-.06"><img src="assets/sunflowers.webp" alt=""></div>
+      <h2 class="works-title" data-dc="hi" style="--d:6;--s:.4">Works</h2>
+    </div>
+    <div class="paper">
+      <svg class="paper-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="6" x2="100" y2="30"/><line x1="100" y1="34" x2="0" y2="62"/><line x1="0" y1="66" x2="100" y2="94"/><line x1="8" y1="0" x2="8" y2="100"/></svg>
+      <div class="grid">
+        <a class="card card--a reveal" href="#" data-no="01" data-title="Posegraph" data-meta="Dalamud · C# / Python" data-img="assets/work1.webp">
+          <div class="card-fig"><svg class="card-deco" viewBox="0 0 400 500" aria-hidden="true"><circle cx="28" cy="150" r="78" fill="#c23a1e"/><circle class="iln" cx="28" cy="150" r="112"/><line class="iln" x1="-90" y1="560" x2="520" y2="330"/><circle cx="430" cy="96" r="9" fill="#0b0d18"/><circle cx="456" cy="82" r="7" fill="#0b0d18"/><circle cx="482" cy="68" r="5" fill="#0b0d18"/><circle cx="508" cy="54" r="3" fill="#0b0d18"/><rect x="372" y="430" width="110" height="64" fill="url(#p-dots-k)"/></svg><div class="card-img"><img src="assets/work1.webp" alt=""></div></div>
+          <p><b data-dc="hi">01</b><span data-dc="lo">Posegraph</span><i>Dalamud · C# / Python</i></p>
+          <template><p>选一张照片或插画，它把里面的姿势搬到游戏角色身上。识别在本地跑，用的是 Meta 的 SAM 3D Body，结果通过 Brio 应用到集体动作里的角色。</p><p>识别本身不难，难的是之后：把人体骨架对到各个种族的骨骼上，比例一错整个人就歪了。所以我把识别和重定向拆开，调参数不用重跑模型，改一次大约 50 毫秒。</p><p>单张图的前后深度到现在也没解决干净。手在头前还是头后，它有时会猜错。</p><a href="https://github.com/extrant/Posegraph" target="_blank" rel="noopener">GitHub</a></template>
+        </a>
+        <a class="card card--b reveal" href="#" data-no="02" data-title="NPATool" data-meta="Dalamud · C#" data-img="assets/work2.webp">
+          <div class="card-fig"><svg class="card-deco" viewBox="0 0 400 400" aria-hidden="true"><path class="iln" d="M-34 200A234 234 0 0 1 200 -34"/><path class="iln" d="M-58 200A258 258 0 0 1 200 -58"/><path class="iln" d="M-82 200A282 282 0 0 1 200 -82"/><g transform="rotate(-24 330 360)"><rect x="200" y="352" width="290" height="16" fill="#0b0d18"/><rect x="200" y="376" width="120" height="14" fill="url(#p-stripe-r)"/></g><rect x="-52" y="318" width="44" height="44" fill="#c23a1e"/><line class="iln" x1="-120" y1="470" x2="520" y2="250"/></svg><div class="card-img"><img src="assets/work2.webp" alt=""></div></div>
+          <p><b data-dc="hi">02</b><span data-dc="lo">NPATool</span><i>Dalamud · C#</i></p>
+          <template><p>看游戏和服务器之间在说什么的调试工具。实时抓 Zone、Chat、Lobby 三个通道的收发包，按时间线排开，能过滤、对比、按结构体解析。</p><p>做它是因为逆向时总要反复确认“这个操作到底发了什么”。有了时间线和过滤，很多猜测变成了直接看。</p><p>只适配国服，结构体要自己写。它是给开发者用的。</p><a href="https://github.com/extrant/FFXIVNetworkPacketAnalysisTool" target="_blank" rel="noopener">GitHub</a></template>
+        </a>
+        <a class="card card--c reveal" href="#" data-no="03" data-title="TTC Siren" data-meta="C# / Python" data-img="assets/work3.webp">
+          <div class="card-fig"><svg class="card-deco" viewBox="0 0 400 500" aria-hidden="true"><polygon points="96,36 440,36 384,536 40,536" fill="url(#p-dots-k)"/><polygon class="iln" points="-40,470 60,470 10,384"/><rect x="-64" y="60" width="10" height="150" fill="#c23a1e"/><line class="iln" x1="-120" y1="20" x2="520" y2="-60"/><rect x="300" y="-52" width="22" height="22" fill="#0b0d18" opacity="0.2"/><rect x="330" y="-52" width="22" height="22" fill="#0b0d18" opacity="0.4"/><rect x="360" y="-52" width="22" height="22" fill="#0b0d18" opacity="0.6"/><rect x="390" y="-52" width="22" height="22" fill="#0b0d18" opacity="0.8"/><rect x="420" y="-52" width="22" height="22" fill="#0b0d18" opacity="1"/></svg><div class="card-img"><img src="assets/work3.webp" alt=""></div><img class="card-obj" src="assets/jupiter.webp" alt=""></div>
+          <p><b data-dc="hi">03</b><span data-dc="lo">TTC Siren</span><i>C# / Python</i></p>
+          <template><p>幻卡的求解器。游戏里的插件把棋盘、手牌和规则发过来，它算出下一步该放哪张。</p><p>最早整个搜索是 Python 写的，能用，但慢。后来把 Minimax 那部分用 C# 重写，要求结果和原来逐位一致，速度快了 30 到 260 倍。先保证一样，再谈快。</p><p>对手的暗牌是猜的。它给的胜率只是参考，我自己也不全信。</p><a href="https://github.com/extrant/TTC_Siren" target="_blank" rel="noopener">GitHub</a></template>
+        </a>
+        <a class="card card--d reveal" href="#" data-no="04" data-title="I-Ching" data-meta="Dalamud" data-img="assets/work4.webp">
+          <div class="card-fig"><svg class="card-deco" viewBox="0 0 400 500" aria-hidden="true"><line class="iln" x1="354" y1="-13" x2="370" y2="-102"/><line class="iln" x1="365" y1="-10" x2="395" y2="-95"/><line class="iln" x1="374" y1="-6" x2="419" y2="-84"/><line class="iln" x1="383" y1="0" x2="440" y2="-69"/><line class="iln" x1="390" y1="7" x2="459" y2="-50"/><line class="iln" x1="396" y1="16" x2="474" y2="-29"/><line class="iln" x1="400" y1="25" x2="485" y2="-5"/><line class="iln" x1="403" y1="36" x2="492" y2="20"/><line class="iln" x1="404" y1="46" x2="494" y2="46"/><line class="iln" x1="403" y1="56" x2="492" y2="72"/><rect x="322" y="-18" width="46" height="46" fill="#c23a1e"/><path d="M-70 400h92a92 92 0 0 1-92 92z" fill="url(#p-check-k)"/><path class="iln" d="M-70 400h92a92 92 0 0 1-92 92z"/><line class="iln" x1="-120" y1="330" x2="520" y2="560"/><circle cx="-34" cy="70" r="8" fill="#0b0d18"/><polygon points="-2,78 14,78 6,62" fill="#0b0d18"/><rect x="26" y="62" width="16" height="16" fill="#0b0d18"/></svg><div class="card-img"><img src="assets/work4.webp" alt=""></div><img class="card-obj" src="assets/moon.webp" alt=""></div>
+          <p><b data-dc="hi">04</b><span data-dc="lo">I-Ching</span><i>Dalamud</i></p>
+          <template><p>不便细说。</p></template>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IV · Journal -->
+<section class="scene scene--journal" id="journal" data-nav="light">
+  <div class="scene-inner">
+    <svg class="cons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:4"><line class="ln" x1="40" y1="648" x2="1480" y2="8"/><circle cx="640" cy="150" r="48" fill="#c23a1e"/><circle class="ln" cx="640" cy="150" r="96"/><circle cx="330" cy="590" r="46" fill="url(#p-dots-c)"/><g class="ln"><line x1="461.1" y1="596.9" x2="407.2" y2="593.2"/><line x1="462.3" y1="589.4" x2="409.9" y2="576.3"/><line x1="464.8" y1="582.1" x2="415.5" y2="560.1"/><line x1="468.5" y1="575.4" x2="423.8" y2="545.2"/><line x1="473.3" y1="569.4" x2="434.5" y2="531.9"/><line x1="479.1" y1="564.4" x2="447.4" y2="520.7"/><line x1="485.7" y1="560.5" x2="462.0" y2="511.9"/><line x1="492.9" y1="557.7" x2="478.0" y2="505.8"/><line x1="500.4" y1="556.2" x2="494.8" y2="502.5"/></g></svg>
+    <div class="journal-earth" style="--d:12"><div class="rise"><span class="orbitline"></span><img src="assets/earth.webp" alt=""></div></div>
+    <div class="sea" style="--d:-8"><img src="assets/sea.webp" alt=""></div>
+    <ul class="entries">
+      <li class="e--a"><a href="#/journal"><time>NOW</time><span data-dc="hi">补坑，<br>用 AI 找创意</span></a></li>
+      <li class="e--b"><a href="#/journal"><span data-dc="lo">变得成熟</span><time>2024.11.26</time></a></li>
+      <li class="e--c"><a href="#/journal"><time>2023.01.28</time><span data-dc="lo">初识插件框架</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- V · Contact -->
+<section class="scene scene--contact" id="contact" data-nav="light">
+  <div class="scene-inner">
+    <div class="dusk dusk--flip" style="--d:-8"></div>
+    <svg class="cons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:4"><line class="ln" x1="0" y1="860" x2="900" y2="500"/><rect x="72" y="600" width="130" height="130" fill="#c23a1e"/><path d="M97 600a40 40 0 0 1 80 0z" fill="#efe3c8"/><circle cx="226" cy="738" r="58" fill="#0b0d18"/><polygon points="356,716 606,716 576,786 326,786" fill="url(#p-hatch-c)"/><g transform="rotate(-24 700 200)"><rect x="560" y="192" width="300" height="16" fill="#0b0d18"/></g><path class="ln" d="M813.1 155.0A38 38 0 0 1 833.0 100.3"/><path class="ln" d="M797.5 164.0A56 56 0 0 1 826.8 83.4"/><path class="ln" d="M781.9 173.0A74 74 0 0 1 820.7 66.5"/><circle cx="420" cy="262" r="4" fill="#efe3c8"/><circle cx="470" cy="247" r="6" fill="#efe3c8"/><circle cx="520" cy="232" r="9" fill="#efe3c8"/></svg>
+    <div class="contact-planet" style="--d:14"><span class="orbitline"></span><img src="assets/moon.webp" alt=""></div>
+    <div class="copy copy--contact">
+      <a class="gh-link" href="https://github.com/extrant" target="_blank" rel="noopener" aria-label="GitHub：extrant"><i class="gh"><img src="assets/avatar.webp" alt=""><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></i><span>GitHub</span></a>
+    </div>
+    <p class="colophon">© 2026 Siren</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 罗马数字转场的描边 -->
+<svg id="numeral" aria-hidden="true"><path/></svg>
+
+<!-- 作品浮层 -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品">
+  <button class="lightbox-close" type="button">Close</button>
+  <article class="work">
+    <img alt="">
+    <div class="work-text">
+      <b></b>
+      <h3></h3>
+      <i></i>
+      <div class="work-note"></div>
+    </div>
+  </article>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
