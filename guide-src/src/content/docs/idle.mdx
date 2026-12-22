@@ -4,6 +4,7 @@ description: '把一张图的姿势做成角色站着、坐着或打盹时的待
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../components/Clip.astro';
 
 需要装好 Penumbra。用的是这张图保存的修正，所以**先在 3D 页或调整页调好、保存，再来转**。
 
@@ -26,6 +27,9 @@ import { Steps } from '@astrojs/starlight/components';
 
 - **前后 / 上下 / 左右**：挪动身体，单位厘米。
 - **前后倾 / 转身 / 侧倾**：绕骨盆转，单位度。
+- **位置归零**：全部恢复。
+
+<Clip name="idle" alt="拖「转身」和「前后」，青色的身体跟着动，再点「位置归零」" width={1260} height={990} />
 
 坐和躺默认把骨盆放在原版动作的位置，坐得上椅子；站立的会自动踩到地上。
 

@@ -4,6 +4,7 @@ description: 'Use an image’s pose while your character stands, sits or dozes, 
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../../components/Clip.astro';
 
 Penumbra is required. The idle uses the image's saved correction, so **fine-tune and save it on the 3D or Tuning tab first**.
 
@@ -26,6 +27,9 @@ Then switch to that pose in game to see it; for standing use `/cpose`.
 
 - **Forward / back, up / down, left / right** move the body, in cm.
 - **Lean, turn, tilt** rotate it around the pelvis, in degrees.
+- **Reset position** undoes all of it.
+
+<Clip name="idle" alt="Drag Turn and Forward / back: the teal body follows, then click Reset position" width={1260} height={990} />
 
 Sitting and lying poses put the pelvis where the original animation has it, so they sit on the chair; standing poses are put on the floor automatically.
 
