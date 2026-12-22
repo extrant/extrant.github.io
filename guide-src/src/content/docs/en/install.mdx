@@ -1,25 +1,45 @@
 ---
 title: 'Install the plugin and the backend'
-description: 'What you need, and how to install the plugin and the recognition backend.'
+description: 'Two things to install: the plugin in the game, and the backend that recognizes photos on your PC. For lighting only, the plugin is enough.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-You need:
+## Check these first
 
-- FFXIV with Dalamud and **[Brio](https://github.com/Etheirys/Brio)** enabled
-- The **Posegraph backend**: download [Posegraph-Installer.zip](https://github.com/extrant/Posegraph/releases/download/backend-components-1/Posegraph-Installer.zip), unpack it and double-click `Install-Posegraph.bat`.
-  Choose the install location (an **English-only path** such as `D:\Posegraph-Backend`), compute mode and network, and wait
-  for it to finish (about 3–6 GB). Your GPU is detected and a compute mode recommended. See the [installer notes](https://github.com/extrant/Posegraph/blob/main/installer/README.md)
-- For GPU recognition, an NVIDIA card or a ROCm-capable AMD card (RX 9000, RX 7900 / 7800 / 7700 and others) with about 3 GB of free VRAM; without one it runs on the CPU (about 10–20 s per image)
+| You need | Notes |
+|---|---|
+| Dalamud and [Brio](https://github.com/Etheirys/Brio) | Poses reach your character through Brio, so install and enable it first |
+| About 3–6 GB of disk space | For the backend |
+| A graphics card (optional) | NVIDIA, or AMD with ROCm support (RX 9000, RX 7900 / 7800 / 7700 and others), with about 3 GB of free VRAM. Without one it runs on the CPU, about 10–20 s per image |
 
-Install the plugin:
+## Install the plugin
 
 <Steps>
 
-1. In game, type `/xlsettings` → **Experimental** → Custom Plugin Repositories, add
-   `https://raw.githubusercontent.com/extrant/DalamudPlugins/main/pluginmaster.json`, tick it and save.
-2. Search for **Posegraph** in the plugin installer and install it.
-3. Type `/posegraph` to open the main window. The changelog pops up the first time; hold the "Hold to close" button to dismiss it.
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under Custom Plugin Repositories add this address, tick it and save.
+
+   ```
+   https://raw.githubusercontent.com/extrant/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. Open the plugin installer, search for **Posegraph** and install it.
+4. Type `/posegraph` to open the main window. The changelog pops up the first time; hold "Hold to close" to dismiss it.
 
 </Steps>
+
+## Install the backend
+
+<Steps>
+
+1. Download [Posegraph-Installer.zip](https://github.com/extrant/Posegraph/releases/download/backend-components-1/Posegraph-Installer.zip) and unpack it.
+2. Double-click `Install-Posegraph.bat`.
+3. Choose where to install it. **Use an English-only path**, such as `D:\Posegraph-Backend`.
+4. Choose a compute mode. The script detects your card and recommends one.
+5. Choose your network.
+6. Wait for the download and installation to finish.
+
+</Steps>
+
+Every option is explained in the [installer notes](https://github.com/extrant/Posegraph/blob/main/installer/README.md).

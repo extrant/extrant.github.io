@@ -1,59 +1,97 @@
 ---
 title: 'Lighting: adjust each light'
-description: 'Direction, distance, color, shape and effects.'
+description: 'After picking a setup: change one light’s direction, color or shape, or make it move.'
 ---
 
+import { Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
 
-[Pick a setup](../lighting/) first, then click a light in the list and adjust it below.
+<Steps>
 
-## The selected light
+1. [Pick a setup](../lighting/) first.
+2. Click the light you want to change in the list, then its crosshair, **Solo**, to see what it does alone.
+3. Drag the **direction ball** to change where it comes from, then set brightness and color.
+4. Turn Solo off and check the whole picture.
 
-- **Type**: point (glows in every direction), spot (a cone), flat (a square of parallel light) or light tube (a long glowing tube that leaves a
-  long streak in the eyes); **Shadows** makes it cast shadows (costs performance).
-- **Direction ball**: drag the dot to change where the light comes from (seen from the camera, right is the right of the picture). Filled means
-  the light is in front of the character, hollow means behind; the button below switches front and back.
-- **Distance**, **brightness** and **color**: "Color temperature" (drag the K value; overall warm / cool applies) or "Custom color" (pick
-  anything, with preset swatches below). Clicking a swatch under "Photo colors" applies that color to the selected light.
-- Three folds below, each showing its current value on the right:
-  - **Light shape**: reach (linear: reaches far into the background, like a big window; square: a real lamp; cubic: only nearby, like a candle
-    or desk lamp), beam angle and edge softness; flat lights can also rotate and throw the beam at a slant (light slanting in through a window);
-    light tubes set their length and orientation.
-  - **Pattern**: see [Gobos: projected patterns](../gobos/).
-  - **Effects and advanced**: flicker, pulse, orbit, color cycle, **Alternating strobe** (the lights of a set take turns, like red and blue police
-    lights) and **Lightning** (dark most of the time, a burst of flashes every few seconds); plus scenery shadows (experimental) and a
-    specular switch (turn it off for fill and ambient lights to brighten without extra reflections).
+</Steps>
 
-:::caution
-**Warning**: alternating strobe and lightning flash quickly and may trigger photosensitive epilepsy. Please don't use them if you are
-sensitive to flashing light, and take care when sharing screenshots or recordings.
-:::
+## Direction and distance
 
-![The selected light with a custom color](../../../assets/en/tut-light-color.png)
+The **direction ball** is seen from the camera, so right is the right of the picture. A filled dot means the light is in front of the character, a hollow one behind; the button below switches. **Distance** has its own slider.
 
-## Buttons along the top
+You can also drag the lights themselves:
 
-- **Undo / redo**: the ↶ / ↷ buttons in the window; the lighting and 3D lighting windows share one history. Posegraph doesn't use
-  Ctrl+Z: Brio uses it too and would undo your camera.
-- **Re-place**: after the character moves or changes pose, click to re-read the face position and direction.
-- **Place lights on screen** (pointing hand): drag lights right in the game view. Drag a light to circle the face, Shift+drag to change its
-  distance; click a light to select it and drag the selected light's diamond to aim it. The mouse wheel stays with the game.
-- **3D lighting** (cube): a separate window docked to the right of the lighting window that shows every light, the character and the camera:
-  drag a light to move it, drag the diamond to turn the light head; switch between camera view, front, side and top. The ball at the top right
-  previews the lighting ratio.
-- **Save to this image** (disk): stores the current lights with the main window's image; they are restored whenever that image's pose is
-  applied. Saved lights can be updated or deleted.
-- **Options** (cog):
-  - **Follow camera**: the lights turn with the camera; **Follow character**: they are placed again when Posegraph changes the character's
-    pose or the character is moved or turned.
-  - **Light area**: face / half body / full body. "Auto" (the default) follows how much the game camera shows; for larger areas the lights move
-    further away and widen so the whole character is lit.
-  - **Light who**: one person (only the character chosen in the main window); as a group (one set of lights covering everyone, for consistent
-    light); each person; auto (people within about 2.5 m share a set, people further away get their own). With many people and lights, the
-    groups furthest from the camera are left unlit first (the window says so). With several sets, pick one under "Adjust" to change only that
-    set; "Same as the other sets" undoes the separate changes.
-  - **Remove all lights** (can be undone).
+- **3D lighting** (the cube at the top): a separate window docked to the right of the lighting window that shows every light, the character and the camera. Drag a light to move it, drag the diamond to turn its head; switch between camera view, front, side and top.
+- **Place lights on screen** (pointing hand): drag lights right in the game view. Drag to circle the face, Shift+drag to change the distance; click a light to select it and drag its diamond to aim it. The mouse wheel stays with the game.
 
 <Clip name="light-drag" alt="Drag the key light around the face in 3D lighting; the ball at the top right follows" width={600} height={900} />
 
-Status messages appear in the lighting window's title bar. Lights are removed automatically when you leave GPose.
+The ball at the top right of 3D lighting previews the lighting ratio.
+
+## Color
+
+- **Color temperature**: drag the K value; overall warm / cool applies to it.
+- **Custom color**: pick anything, with preset swatches below.
+- Click a swatch under "Photo colors" to use that color from the photo.
+
+![The selected light with a custom color](../../../assets/en/tut-light-color.png)
+
+## Type and shape
+
+The shape is under the **Light shape** fold; the current value is shown at its right.
+
+| Type | What it gives off | Also adjustable |
+|---|---|---|
+| **Point** | Light in every direction | Reach |
+| **Spot** | A cone | Beam angle, edge softness |
+| **Flat** | A square of parallel light | Rotation; throwing the beam at a slant, like light through a window |
+| **Light tube** | A long glowing tube that leaves a long streak in the eyes | Length and orientation |
+
+**Reach** has three settings: **linear** reaches far into the background, like a big window; **square** behaves like a real lamp; **cubic** lights only what is near, like a candle or desk lamp.
+
+Tick **Shadows** to cast shadows; it costs performance.
+
+Spot and flat lights can also cast windows, blinds and leaf shadows: choose one under **Pattern**, see [Gobos](../gobos/).
+
+## Effects and advanced
+
+In the fold of the same name:
+
+- **Effects**: flicker, pulse, orbit, color cycle, **Alternating strobe** (the lights of a set take turns, like red and blue police lights) and **Lightning** (dark most of the time, a burst of flashes every few seconds).
+- **Specular**: turn it off for fill and ambient lights to brighten without extra reflections.
+- **Scenery shadows**: experimental.
+
+:::danger[Fast flashing]
+Alternating strobe and lightning may trigger photosensitive epilepsy. Please don't use them if you are sensitive to flashing light, and take care when sharing screenshots or recordings.
+:::
+
+## Lights don't follow the character or camera
+
+After the character moves or changes pose, click **Re-place** to read the face position and direction again. To make it automatic, open **Options** (the cog at the top):
+
+- **Follow camera**: the lights turn with the camera.
+- **Follow character**: lights are placed again when Posegraph changes the pose or the character is moved or turned.
+
+## How much and how many people to light
+
+Also under **Options**:
+
+- **Light area**: face, half body or full body. "Auto", the default, follows how much the game camera shows. For larger areas the lights move further away and widen.
+- **Light who**:
+
+  | Choice | Effect |
+  |---|---|
+  | One person | Only the character chosen in the main window |
+  | As a group | One set of lights covers everyone, for consistent light |
+  | Each person | Everyone gets their own set |
+  | Auto | People within about 2.5 m share a set, people further away get their own |
+
+With several sets, pick one under "Adjust" to change only that set; "Same as the other sets" undoes the separate changes. With many people and lights, the groups furthest from the camera are left unlit first, and the window says so.
+
+## Undo, save and clear
+
+- **Undo / redo**: the ↶ / ↷ buttons in the window; the lighting and 3D lighting windows share one history. Not Ctrl+Z: Brio uses it too and would undo your camera.
+- **Save to this image** (disk): stores the current lights with the main window's image; they return whenever that image's pose is applied. Saved lights can be updated or deleted.
+- **Remove all lights**: under Options; can be undone.
+
+Status messages appear in the lighting window's title bar.

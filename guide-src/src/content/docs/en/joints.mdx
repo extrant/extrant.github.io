@@ -1,21 +1,44 @@
 ---
 title: 'Fine-tune joints in the 3D tab'
-description: 'Check from the side and turn a single joint.'
+description: 'For when just one or two joints are wrong: look from the side, click the joint and turn only that.'
 ---
 
+import { Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
+import Playground from '../../../components/Playground.astro';
 
-![3D tab](../../../assets/en/tut-3d.png)
+<Steps>
 
-- Drag to rotate, scroll to zoom, drag with the right or middle button to pan, double-click to reset the view. Looking from the side reveals depth problems you can't see in the photo.
-- **Click a joint** to select it: three rotation rings appear on it (red, green and blue, one per axis; drag a ring to rotate, like in Brio), and sliders for that joint (manual offsets) appear below.
+1. Open the **3D** tab and drag empty space to **look from the side**. Depth problems you can't see in the photo are obvious there.
+2. **Click a joint**. Red, green and blue rings appear on it, one per direction.
+3. **Drag a ring to turn it**, like in Brio. For finer control use that joint's sliders below.
+4. Click **Save correction** at the top left. Joints and Tuning values are stored with this image and come back the next time you open it.
 
-![Rotation rings](../../../assets/en/tut-rings.png)
+</Steps>
 
 <Clip name="joint" alt="Drag empty space to look around, click the arm, then drag the blue ring to lower it" width={810} height={870} />
 
-- Yellow / red dots mark joints whose angles are outside the usual in-game range and may clip.
-- When you're happy, click **Save correction** at the top left: the offsets and the Tuning tab's values are stored with this
-  image and restored the next time you open it.
-- **Edit in game** at the top of the tab lets you drag points on the character right in GPose, and **Tutorial** explains it with
-  pictures; see [Edit the pose in game](../editor/).
+## Try it
+
+Right here, without the game:
+
+<Playground station="joint" />
+
+## Moving the view
+
+| Action | Effect |
+|---|---|
+| Drag empty space | Turn the view |
+| Mouse wheel | Zoom |
+| Drag with the right or middle button | Pan |
+| Double-click | Reset |
+
+![Rotation rings](../../../assets/en/tut-rings.png)
+
+**Yellow or red dots** mark joints whose angles are outside the usual in-game range and may clip.
+
+## Prefer dragging the character itself?
+
+Click **Edit in game** at the top of the tab to drag points on the character in GPose. It suits bigger changes; see [Edit the pose in game](../editor/). **Tutorial** next to it explains it with pictures.
+
+![3D tab](../../../assets/en/tut-3d.png)

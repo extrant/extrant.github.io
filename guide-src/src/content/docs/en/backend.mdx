@@ -1,26 +1,32 @@
 ---
 title: 'Connect the backend'
-description: 'Point the plugin at the backend and learn to read the status dot.'
+description: 'Tell the plugin where the backend is and start it. A green "Ready" means you can begin.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Click **Settings** in the main window's left navigation:
-
-![Settings tab](../../../assets/en/tut-settings.png)
+## Connect it the first time
 
 <Steps>
 
-1. Click **Choose backend package folder…** and pick the folder the installer set up (it contains `python` and `backend`). If the game was closed while installing, the installer already filled it in.
-2. "Paths OK" and "Up to date" mean you're set.
-3. Click the **status dot** at the bottom of the navigation and then **Start backend** in the panel that opens. Tick "Start the backend when the plugin loads" in Settings so you don't have to every time.
-4. Leave the device on **Auto**: it uses the GPU when there is enough VRAM and falls back to the CPU otherwise.
+1. Click **Settings** in the main window's left navigation.
+2. Click **Choose backend package folder…** and pick the folder the installer set up (it contains `python` and `backend`). If the game was closed while installing, this is already filled in; skip the step.
+3. Check that it says "Paths OK" and "Up to date".
+4. Click the **status dot** at the bottom of the navigation, then **Start backend** in the panel that opens.
 
 </Steps>
 
-The status dot at the bottom of the navigation sums up Brio, GPose, IVCS (once a character is selected in GPose), backend, VRAM
-and RAM: green "Ready" means you're set. When something is wrong it changes color and names the most important problem
-(No Brio, Backend offline, Model error, low VRAM, an update available, Not in GPose…). Click it for the details of each item and
-to start / stop the backend or preload / unload the model:
+![Settings tab](../../../assets/en/tut-settings.png)
+
+Two settings worth having:
+
+- Tick "Start the backend when the plugin loads" so you don't have to start it by hand.
+- Leave the device on **Auto**: it uses the GPU when there is enough VRAM and the CPU otherwise.
+
+## Read the status dot
+
+It sits at the bottom of the navigation. Green "Ready" means everything works. When something is wrong it changes color and names the most important problem, such as "Backend offline", "low VRAM" or "Not in GPose".
+
+Click it for the details: Brio, GPose, IVCS (once a character is selected in GPose), backend, VRAM and RAM. You can also start or stop the backend and preload or unload the model here.
 
 ![Status dot](../../../assets/en/tut-status.png)

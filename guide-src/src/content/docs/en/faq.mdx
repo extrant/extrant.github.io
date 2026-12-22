@@ -1,40 +1,60 @@
 ---
 title: 'FAQ'
-description: 'Slow recognition, clipping hands, reversed limbs and more.'
+description: 'Find it by what you see.'
 ---
 
-## Recognition is slow / not enough VRAM
-Keep the device on Auto; with less than 3 GB of VRAM it uses the CPU automatically. CPU recognition takes about 10–20 s
-per image, and recognized images are cached. Setting "Unload model" to "Keep loaded" saves the loading time but keeps the VRAM or RAM in use.
-"Fast recognition" is on by default (about 0.6 s for one person). "Depth-assisted recognition" makes the focal length and floor more accurate
-but adds about 0.5 s per image and about 1.3 GB of peak VRAM; turn it off if your machine is tight.
+## Recognition
 
-## The backend closes right after starting, and the log says "Cannot create thread" or "System error #1455"
-Windows has run out of memory including virtual memory (the game alone takes over 10 GB). Enlarge the page file or set it to
-system-managed, or restart the game and close programs you don't need before recognizing.
+### It is slow, or there isn't enough VRAM
 
-## Hands go into the body / don't reach the head
-"Hand contact compensation" on the Tuning tab keeps contact; try a larger "Full effect" distance. Otherwise drag the hand there with
-"Edit in game" and let hand snapping or "Place on body part" put it on ([Hand snapping: rest a hand on the body](../hand-snapping/)),
-or select the joint on the 3D tab and adjust it by hand.
+Keep the device on Auto. With less than 3 GB of VRAM it uses the CPU, about 10–20 s per image; recognized images are cached and reopen instantly.
 
-## "Place on body part" does nothing and says it can't reach / turn
-It moves only that arm and never bends the body or twists joints to get there. Use the other hand, or pose the hand roughly near the
-spot with the palm facing it first.
+Three more settings affect speed:
 
-## G / R do nothing in the editor
-Click a point first to select it (orange ring); while a text box of the game or another plugin has focus, keys go to that box.
+| Setting | Effect |
+|---|---|
+| **Unload model** set to "Keep loaded" | Saves the loading time but keeps the VRAM or RAM in use |
+| **Fast recognition** (on by default) | About 0.6 s for one person |
+| **Depth-assisted recognition** | More accurate focal length and floor, but about 0.5 s more per image and about 1.3 GB more peak VRAM. Turn it off if your machine is tight |
 
-## A leg or arm points the wrong way front/back
-That's the depth ambiguity of a single photo. A side view as an extra view fixes it best; you can also adjust it on the 3D tab.
+### The backend closes right after starting
 
-## A jump gets pushed to the ground
+If the log says "Cannot create thread" or "System error #1455", Windows has run out of memory including virtual memory; the game alone takes over 10 GB.
+
+Enlarge the page file or set it to system-managed, or restart the game and close programs you don't need before recognizing.
+
+### Wrong race
+
+Pick it manually in the dropdown at the right of the Recognize page's second row. This happens with race-changing mods or Customize+.
+
+## Poses
+
+### Hands go into the body or don't reach the head
+
+On the Tuning tab, try a larger "Full effect" distance under "Hand contact compensation". If that isn't enough, put the hand there with [hand snapping](../hand-snapping/), or select the joint on the [3D tab](../joints/) and turn it by hand.
+
+### A leg or arm points the wrong way front/back
+
+A single photo doesn't show depth. [Adding a side view](../extra-views/) fixes it best; you can also adjust it on the [3D tab](../joints/).
+
+### A jump gets pushed to the ground
+
 Tuning → Stance → turn off "Snap to ground".
 
-## Wrong race
-Pick it manually in the race dropdown at the right of the Recognize page's second row (happens with race-changing mods or Customize+).
+### Fingers are off
 
-## Fingers are off
-Fingers are more accurate with the IVCS skeleton. Without it the IVCS item in the status dot's panel is yellow and the third finger joint's bend is folded into the second.
+They are more accurate with the IVCS skeleton. Without it the IVCS item in the status dot's panel is yellow and the third finger joint's bend is folded into the second.
 
-More questions? Ask on [Discord](https://discord.gg/2z6KdPgacj), in the [QQ group](https://qm.qq.com/q/TGuxNR7auq) or open a [GitHub issue](https://github.com/extrant/Posegraph/issues).
+## The editor
+
+### G / R do nothing
+
+Click a point first; it is selected when it has an orange ring. While a text box of the game or another plugin has focus, keys go to that box.
+
+### "Place on body part" says it can't reach or turn
+
+It moves only that arm and never bends the body or twists joints to get there. Use the other hand, or pose the hand roughly near the spot with the palm facing it first.
+
+## Still stuck?
+
+Ask on [Discord](https://discord.gg/2z6KdPgacj), in the [QQ group](https://qm.qq.com/q/TGuxNR7auq) or open a [GitHub issue](https://github.com/extrant/Posegraph/issues).

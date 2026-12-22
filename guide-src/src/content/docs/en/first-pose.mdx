@@ -1,34 +1,38 @@
 ---
 title: 'Your first pose'
-description: 'From a photo to your character in that pose.'
+description: 'Four steps from a photo to your character in that pose.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. Enter GPose and select the character to pose (or pick one from the dropdown in the Recognize page's second row).
-2. Drop an image on the **Image** tab, or click the dashed area to pick one from the library. The first recognition loads
-   the model (about 10–20 s); after that it takes a few seconds per image. Recognized images are cached and reopen instantly.
-3. Check the overlay: **green** is the skeleton recognized from the photo, **orange** is the FF14 skeleton for your race.
-   If they roughly line up, you're good.
-4. Click **Apply** (▶) at the bottom left and the pose is on your character.
+1. **Pick the character**: enter GPose and select the character to pose, or choose one from the dropdown in the Recognize page's second row.
+2. **Add the image**: drop it on the **Image** tab, or click the dashed area to pick one from the library.
+3. **Compare the two lines**: green is the skeleton found in the photo, orange is the same pose on your race. If they roughly line up, you're good.
+4. **Apply**: click **Apply** (▶) at the bottom left and the pose is on your character.
 
 </Steps>
 
 ![Recognition result](../../../assets/en/tut-image.png)
 
-The result (this one also used "Match camera" below, so the camera matches the photo too):
+The first recognition loads the model, about 10–20 s; after that it takes a few seconds per image. Recognized images reopen instantly.
+
+## The result
+
+This one also used [Match camera](../camera/), so the shot matches the photo too:
 
 ![After applying](../../../assets/ingame-wall.jpg)
 
-Tips:
+## Two tips
 
-- For illustrations choose **Tuning → Preset → Illustration**; it tones down exaggerated head and neck proportions.
-- Images dropped on the main window are not added to the library automatically; click "Save to library" at the top of the Recognize page if you want to keep them.
+- **For illustrations**, choose **Tuning → Preset → Illustration**. It tones down exaggerated head and neck proportions.
+- **To keep the image**, click "Save to library" at the top of the Recognize page. Images dropped on the main window aren't saved automatically.
 
-## What next
+## Where to go next
 
-- The pose is close but something is off: check the [hints](../hints/), then use the [sliders](../tuning/).
-- You want the shot to look like the photo too: [match the photo's camera](../camera/).
-- You want to know where everything is: [the main window](../main-window/).
+| Your situation | Read |
+|---|---|
+| Close, but something is off | [Hints](../hints/), then the [sliders](../tuning/) |
+| You want the shot to look like the photo too | [Match the photo's camera](../camera/) |
+| You want to know where everything is | [The main window](../main-window/) |

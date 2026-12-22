@@ -1,27 +1,33 @@
 ---
 title: 'Add a side view to fix depth'
-description: 'The best fix when a limb points the wrong way in depth.'
+description: 'A hand that should be in front ends up behind? A side view of the same pose is easier than fixing it by hand.'
 ---
 
-The hardest thing to tell from a single photo is depth: is the hand in front of the body or behind it, is the leg raised
-forward or to the side? If you have **the same pose from another angle**, attach it as an extra view. The plugin fuses it
-automatically and only corrects depth; **the pose you see in the main image stays the same**.
+import { Steps } from '@astrojs/starlight/components';
 
-In the library, right-click the main image → **Extra views** (or use the extra views button at the top of the Recognize page):
+The hardest thing to tell from a single photo is depth: is the hand in front of the body or behind it, is the leg raised forward or to the side? Attach **the same pose from another angle** and the plugin fuses it automatically. It only corrects depth; **the pose you see in the main image stays the same**.
+
+## Attach an extra view
+
+<Steps>
+
+1. In the library, right-click the main image and choose **Extra views**. The extra views button at the top of the Recognize page works too.
+2. Choose **Add from files** or **Paste from the clipboard**. Other images selected in the library can be attached as well.
+3. Check the detected camera angle in the menu: left, right, back or almost the same. It warns you when the pose doesn't match the main image.
+4. To compare, untick "Use extra views" on the 3D tab.
+
+</Steps>
 
 ![Extra views menu](../../../assets/en/tut-aux.png)
 
-- **Add from files** / **Paste from the clipboard**, or attach other images selected in the library. Extra views don't show up in the library grid.
-- Images named "main-1", "main-2" are attached to "main" automatically when imported.
-- The menu shows the detected camera angle (left / right / back / almost the same angle) and warns when an image doesn't match the main pose.
-- Untick "Use extra views" on the 3D tab to compare.
+Extra views don't show up in the library grid. Images named "main-1", "main-2" are attached to "main" automatically when imported.
 
-What makes a good extra view:
+## Which images work
 
 | Good | Not helpful |
 |---|---|
-| A **side view** at about 90° | A back view (same depth axis as the front) |
+| A **side view** at about 90° | A back view: it shows the same depth as the front |
 | Full body, the same pose | Less than 30° from the main image |
 | Camera roughly at eye level | Images where an AI changed the pose (you'll get a "doesn't match" warning) |
 
-When generating a side view with AI, ask for "exactly the same pose, the same hands and feet on each side, a 90° side view with the camera at chest height", then check that left and right weren't swapped.
+**When generating a side view with AI**, ask for "exactly the same pose, the same hands and feet on each side, a 90° side view with the camera at chest height". Then check that left and right weren't swapped.

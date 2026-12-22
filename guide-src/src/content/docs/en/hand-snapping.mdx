@@ -1,27 +1,52 @@
 ---
 title: 'Hand snapping: rest a hand on the body'
-description: 'Hand snapping and "Place on body part".'
+description: 'Touching a face, a hand on a shoulder or hip, holding someone’s arm: contact that photos rarely get right.'
 ---
 
+import { Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
 
-Touching a face, a hand on a shoulder or the hip, holding someone's arm... poses where a hand rests on a body are hard to recognize
-from a single photo. The editor has two ways to put the hand there:
+Open [Edit in game](../editor/) first. There are two ways:
 
-- **Hand snapping**: with it ticked, drag a hand near a body (yours or another character in GPose) and the palm settles on it while
-  the fingers follow the surface; hand and fingers don't sink in. The small green circle marks the contact. Hold Alt while dragging to
-  toggle it temporarily. **Fit** goes from "Loose" (a small gap) to "Pressed" (palm and finger pads press into the skin a little);
-  soft areas such as the buttocks, chest, belly and thighs are pressed a bit more automatically.
-- **Place on body part…** (experimental, yellow exclamation mark next to the button): select a hand, click it, move the mouse over a
-  body to highlight the part under the cursor, and click; the hand places itself there. Esc or right-click cancels.
+| | Hand snapping | Place on body part… |
+|---|---|---|
+| How | Drag the hand near the body and it settles on it | Click a body part and the hand goes there |
+| Good for | Deciding exactly where and how it rests | When it is roughly posed and only contact is missing |
+
+Both work on your own body and on other characters in GPose.
+
+## Hand snapping
+
+<Steps>
+
+1. Tick **Hand snapping**.
+2. Drag the hand near a body. The palm settles on it and the fingers follow the surface without sinking in. The small green circle marks the contact.
+3. Set the **Fit**: "Loose" leaves a small gap, "Pressed" pushes palm and finger pads into the skin a little.
+
+</Steps>
+
+Hold **Alt** while dragging to switch snapping on or off for the moment. Soft areas such as the buttocks, chest, belly and thighs are pressed a bit more automatically.
+
+## Place on body part (experimental)
+
+<Steps>
+
+1. **First pose the hand roughly near the spot, with the palm facing it.** This matters most: the button only refines what you posed.
+2. Select the hand and click **Place on body part…**, the button with the yellow exclamation mark.
+3. Move the mouse over a body. The part under the cursor is highlighted; click it.
+
+</Steps>
 
 <Clip name="editor-snap" alt="Pose it roughly first, then use Place on body part" width={996} height={390} />
 
-Recommended use of "Place on body part": **first pose the hand roughly near the spot with the palm facing it, then click
-"Place on body part"**. It only refines your pose, keeping your hand direction and elbow as much as possible with the elbow hanging
-naturally; it moves only that arm and never bends or turns the body. When the spot is out of reach, or only reachable by twisting the
-wrist / shoulder unnaturally, nothing moves and the status text at the bottom of the main window explains why (e.g. use the other hand, move the two closer, pose the
-hand roughly there first). Not happy? Click "Undo" at the top.
+Esc or right-click cancels. Not happy with it? Click "Undo" at the top.
 
-While a hand rests on a surface, **P** pins it to the surface (diamond marker): on your own body the hand then follows when you turn
-the chest or bend over.
+It keeps your hand direction and elbow as much as possible, with the elbow hanging naturally. It moves only that arm and never bends or turns the body.
+
+:::note[Clicked and nothing moved?]
+When the spot is out of reach, or only reachable by twisting the wrist or shoulder unnaturally, nothing moves and the bottom of the main window explains why. Use the other hand, move the two closer, or pose the hand roughly there first.
+:::
+
+## Keep the hand there
+
+While a hand rests on a surface, **P** pins it to the surface, shown by a diamond marker. On your own body the hand then follows when you turn the chest or bend over.

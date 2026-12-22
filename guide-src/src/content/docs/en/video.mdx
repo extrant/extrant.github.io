@@ -1,37 +1,54 @@
 ---
 title: 'Video to motion'
-description: 'Recognize a video frame by frame and play it in GPose.'
+description: 'Recognize a video frame by frame and play it in GPose like an animation.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Recognize the motion in a video frame by frame and play it in GPose like an animation, then correct it. Click **Video** in the main window's left navigation; **Pop out** at the top right opens it as its own window. The page follows three steps: ① open a video or clip, ② choose the range and people and start, ③ play and correct.
+Click **Video** in the main window's left navigation. One continuous shot with the person large in the frame works best.
 
-## Recognize
+## Recognize a video
 
 <Steps>
 
-1. "Open video…" (mp4 / mov / webm / mkv / avi). The first 10 seconds are selected by default: scrub to where you want and click "Set start" / "Set end".
-2. Scrub to a frame where the person is clear, click "Find people" and click the person in the frame. For couple dances, hugs or sparring you can **pick several**: the first one is the lead, then choose a game character for each.
-3. Pick the "Frame rate": 5 / 10 fps is enough for slow motion, use 15 / 30 for fast dancing. "Smoothing" removes frame-to-frame jitter; too much makes fast moves sluggish.
-   Tick "Expression" to capture the face frame by frame (more conservative than for photos).
-4. "Recognize". The backend works through the frames (about half a second per frame on GPU, so a one-minute video at 10 fps takes about 5 minutes). You can close the window; the clip is saved and loaded when it's done.
-   Clips are saved in Documents\Posegraph\Clips; open them again with "Open clip…".
+1. Click "Open video…" and choose an mp4, mov, webm, mkv or avi file.
+2. Choose the range: scrub to where you want and click "Set start" and "Set end". The first 10 seconds are selected by default.
+3. Scrub to a frame where the person is clear, click "Find people" and click the person in the picture.
+4. Pick the "Frame rate": 5 or 10 for slow motion, 15 or 30 for fast dancing.
+5. Click "Recognize". You can close the window; the clip is saved and loaded when it's done.
 
 </Steps>
 
-## Play
+On a GPU it takes about half a second per frame: a one-minute video at 10 frames per second needs about 5 minutes.
 
-- Enter GPose, choose the character and press play. "Music" plays the video's music (or an audio file with the same name in the same folder) in sync.
-- **Follow**: the character stays in place and the camera moves with the video's framing every frame - handheld and tracking shots look closest to the original.
-- **Walk**: the character moves through the scene like in the video, feet planted. "Shot" offers Original camera, Fixed camera, Smooth follow or Fixed-point pan;
-  "When the actor is off screen" can replace the parts where the original camera looks away with an automatic camera.
-- **Camera adjustments**: dolly, zoom, shift, orbit, tilt and roll; the "Tracking point" sets whether the automatic camera aims at the head, chest, hips or whole body; "Keep whole body in frame" keeps raised hands and kicks in frame.
-  Saved per clip.
-- When the playing character's race or body changes (Glamourer), the clip is rebuilt for the new skeleton automatically, without recognizing again.
-- "Save current frame to Brio pose library" saves the frame on screen as a Brio pose.
+Clips are saved in `Documents\Posegraph\Clips`; open them again with "Open clip…".
 
-## Current limits
+### Before you start you can also set
 
-Current limits: fingers come straight from the recognition model and are often wrong for small or blurry hands - fix them with timeline corrections; for videos with cuts, select one continuous shot;
-when the person is small in the frame (wide shots), motion and expressions get worse.
+- **Several people**: for couple dances, hugs or sparring pick more than one. The first one is the lead; then choose a game character for each.
+- **Smoothing** removes frame-to-frame jitter. Too much makes fast moves sluggish.
+- **Expression** captures the face frame by frame, more conservatively than for photos.
+
+## Play it
+
+Enter GPose, choose the character and press play. First decide how the camera moves:
+
+| Mode | Character | Camera | Good for |
+|---|---|---|---|
+| **Follow** | Stays in place | Follows the video's framing every frame | Handheld and tracking shots; closest to the original |
+| **Walk** | Moves through the scene like in the video, feet planted | Set by "Shot": Original camera, Fixed camera, Smooth follow or Fixed-point pan | Filming it yourself, motion that travels |
+
+- **Music** plays the video's music, or an audio file with the same name in the same folder, in sync.
+- **When the actor is off screen**: with Walk, replaces the parts where the original camera looks away with an automatic camera.
+- **Camera adjustments**: dolly, zoom, shift, orbit, tilt and roll, saved per clip.
+- **Tracking point**: the automatic camera aims at the head, chest, hips or whole body.
+- **Keep whole body in frame** keeps raised hands and kicks in the picture.
+- **Save current frame to Brio pose library** saves the frame on screen as a Brio pose.
+
+When the character's race or body changes (with Glamourer, for example), the clip is rebuilt for the new skeleton automatically, without recognizing again.
+
+## If it doesn't look right
+
+- **Fingers are wrong**: small or blurry hands are often misread; fix them with [timeline corrections](../video-fixes/).
+- **The video has cuts**: select one continuous shot.
+- **The person is too small**: motion and expressions get worse in wide shots; use a closer video.

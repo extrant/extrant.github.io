@@ -1,0 +1,41 @@
+---
+// 操练台：点「开始」才加载 three.js（约 180KB），不点就不影响页面。station 不写 = 三个练习都有
+const { station, auto = false } = Astro.props;
+const en = Astro.url.pathname.includes('/guide/en/');
+const all = ['joint', 'edit', 'light'];
+const list = station ? [station] : all;
+const T = {
+  joint: en ? ['Practise: adjust a joint', 'Turn the view, pick an arm and lower it with a ring. Four steps, about a minute.'] : ['练一练：调关节', '转视角、选手臂、用旋转环把它放下来。四步，一分钟左右。'],
+  edit: en ? ['Practise: drag points', 'Raise a hand, turn an elbow, crouch and type an exact angle. Five steps, about two minutes.'] : ['练一练：拖点摆姿势', '举手、转手肘、蹲下、输入准确角度。五步，两分钟左右。'],
+  light: en ? ['Practise: lighting', 'Apply a setup, look at one light, move it across the face. Four steps, about a minute.'] : ['练一练：打光', '套方案、只看一盏灯、把它拖到脸的另一侧。四步，一分钟左右。'],
+};
+const [title, about] = station ? T[station] : en ? ['Practice bench', 'Three exercises on a wooden figure. Nothing to install.'] : ['操练台', '在木偶上练三样操作，不用开游戏，也不用装任何东西。'];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="pg not-content" data-stations={list.join(',')} data-lang={en ? 'en' : 'zh'} data-auto={auto ? '' : undefined}>
+  <div class="pg-start">
+    <img src={`${base}/practice/${station ?? 'joint'}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+    <div><p class="pg-title">{title}</p><p>{about}</p><button type="button" class="is-main">{en ? 'Start' : '开始练习'}</button></div>
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.pg')) {
+    let begun = false;
+    const en = root.dataset.lang === 'en', btn = root.querySelector('button')!;
+    const start = async (focus: boolean) => {
+      if (begun) return; begun = true; btn.textContent = en ? 'Loading…' : '正在加载…'; btn.disabled = true;
+      try {
+        const { mount } = await import('../playground/app.js');
+        const all = root.dataset.stations!.split(','), pick = location.hash.slice(1), app = mount(root, { stations: all, lang: root.dataset.lang });
+        if (all.length > 1 && all.includes(pick)) app.open(pick);
+        if (focus) root.querySelector<HTMLElement>('.pg-view')?.focus({ preventScroll: true });
+      } catch (e) {
+        console.error(e);
+        root.innerHTML = '<p class="pg-fail"></p>';
+        root.firstElementChild!.textContent = en ? 'This browser could not start 3D graphics. Try a current Chrome, Edge, Firefox or Safari with hardware acceleration on.' : '这个浏览器打不开 3D 画面。请换新版 Chrome、Edge、Firefox 或 Safari，并打开硬件加速。';
+      }
+    };
+    btn.addEventListener('click', () => start(true));
+    if (root.dataset.auto != null) start(false);
+  }
+</script>

@@ -1,16 +1,41 @@
 ---
 title: 'Framing and screenshots'
-description: 'Auto compose, the framing guide and screenshots.'
+description: 'Let the plugin find a good angle, or frame the shot yourself, then take the picture.'
 ---
 
-Click **Composition** in the main window's left navigation; **Pop out** at the top right opens it as its own window.
+import { Steps } from '@astrojs/starlight/components';
+
+Click **Composition** in the main window's left navigation.
+
+## Fastest: auto compose
+
+<Steps>
+
+1. Click **Auto compose**. It looks at the character's current pose and picks the framing, angle and focal length, avoiding walls.
+2. Not to your taste? **Try another** gives a different kind of shot.
+3. Click **Screenshot**.
+
+</Steps>
+
+It only moves the camera, never the character. **Restore camera** puts back the camera from before the first auto shot. To choose shots yourself, open **Pick the shot yourself** below.
 
 ![Composition and screenshots](../../../assets/en/tut-composition.png)
 
-- **Auto compose** looks at the character's current pose and picks the framing, angle and focal length, avoiding walls. It only moves the camera, never the character.
-  **Try another** gives a different kind of shot; **Restore camera** puts back the camera from before the first auto shot. To choose and fine-tune shots yourself, open **Pick the shot yourself** below.
-- **Show framing guide** draws a frame of the chosen aspect ratio over the game, dims the outside and can add guides such as the rule of thirds; switch between landscape and portrait.
-- **Fit to photo** takes the ratio and orientation from the photo; with the photo ratio you can still force landscape or portrait (the ratio is flipped and part of the photo is cropped). "Photo reference" overlays the photo inside the frame so you can line up the camera; you can also overlay the skeleton recognized from it.
-- In GPose it shows and sets the **equivalent full-frame focal length** (the 35 mm, 85 mm photographers talk about).
-- **Screenshot** captures the game's own render inside the frame, saved to Documents\Posegraph\Screenshots by default; the button next to it opens the folder. The screenshot folder and "Compatibility mode" are under the cog on the right (turn it on if the game crashes when you shoot; it also captures ReShade).
-- When the camera was matched with roll right / roll left (see [Match the photo's camera](../camera/)), the framing guide and photo reference lie on their side and screenshots are turned back upright automatically; the page shows a note, and "Back to normal" only changes the guide and screenshots.
+## Frame it yourself
+
+Tick **Show framing guide** to draw a frame of the chosen aspect ratio over the game and dim the outside.
+
+- **Ratio and orientation**: switch between landscape and portrait, and add guides such as the rule of thirds.
+- **Fit to photo** takes both from the photo. You can still force landscape or portrait; part of the photo is then cropped.
+- **Photo reference** overlays the photo inside the frame so you can line up the camera. You can also overlay the recognized skeleton.
+- **Equivalent full-frame focal length** shows in GPose and can be changed: the 35 mm or 85 mm photographers talk about.
+
+## Where screenshots go
+
+By default to `Documents\Posegraph\Screenshots`; the button next to Screenshot opens it. A screenshot is the game's own render inside the frame.
+
+The cog on the right changes the folder and has a **Compatibility mode**: turn it on if the game crashes when you shoot, or to capture ReShade effects.
+
+## In portrait shots
+
+When the camera was matched with [roll right or roll left](../camera/), the framing guide and photo reference lie on their side. That is normal: screenshots are turned back upright automatically. "Back to normal" only changes the guide and screenshots, not the camera.

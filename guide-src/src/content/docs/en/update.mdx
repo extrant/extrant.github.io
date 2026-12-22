@@ -3,13 +3,31 @@ title: 'Update the plugin and the backend'
 description: 'Both need updating before new features work.'
 ---
 
-- **Plugin**: updates automatically through the plugin repository. The changelog pops up the first time you open the main window after an update.
-- **Backend**: after a plugin update the Settings tab shows the backend version. When it's older, click the download button next to it:
-  it downloads the matching backend code and **adds whichever components new features need (face capture about 64 MB, depth about 400 MB)**,
-  verifying each download, so you never need to reinstall the backend. The backend is stopped first and restarted afterwards; if the new
-  version doesn't start, the old one is restored. If GitHub is unreachable or slow, fill in a download mirror prefix; if a download breaks,
-  just click again — finished components aren't downloaded twice.
-- **Downloads fail in the plugin**: download the files from GitHub in a browser or get the archives from a friend and unpack them into the backend folder yourself; see [Updating the backend by hand](https://github.com/extrant/Posegraph/blob/main/docs/manual-update.md).
-- **Python / PyTorch needs replacing (the plugin tells you), you changed GPUs, or the backend is broken**: run `Install-Posegraph.bat` again and pick the same folder; it only adds what's missing and replaces what's wrong.
+import { Steps } from '@astrojs/starlight/components';
+
+## The usual way
+
+<Steps>
+
+1. The **plugin** updates automatically through the plugin repository. The changelog pops up the first time you open the main window afterwards.
+2. Open **Settings** and look at the backend version. When it's older than the plugin, click the download button next to it.
+
+</Steps>
+
+The backend stops, installs the update and starts again. Components that new features need are added if missing (face capture about 64 MB, depth about 400 MB) and every download is verified, so you never need to reinstall. If the new version doesn't start, the old one is restored.
 
 ![Changelog](../../../assets/en/tut-changelog.png)
+
+## Slow or failing downloads
+
+- **GitHub is slow or unreachable**: fill in a download mirror prefix.
+- **A download broke**: just click again; finished components aren't downloaded twice.
+- **It never works in the plugin**: download the files from GitHub in a browser, or get the archives from a friend, and unpack them into the backend folder yourself; see [Updating the backend by hand](https://github.com/extrant/Posegraph/blob/main/docs/manual-update.md).
+
+## When to run the installer again
+
+- The plugin says Python or PyTorch needs replacing.
+- You changed graphics cards.
+- The backend is broken.
+
+Run `Install-Posegraph.bat` again and pick the same folder. It only adds what's missing and replaces what's wrong.

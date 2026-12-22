@@ -15,12 +15,12 @@ export default defineConfig({
     defaultLocale: 'root',
     locales: { root: { label: '简体中文', lang: 'zh-CN' }, en: { label: 'English', lang: 'en' } },
     customCss: ['./src/styles/guide.css'],
-    components: { SocialIcons: './src/components/HeaderLinks.astro' },
+    components: { SocialIcons: './src/components/HeaderLinks.astro', PageTitle: './src/components/PageTitle.astro' },
     lastUpdated: false,
     tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
     // 由浅入深：前一组学会了再看后一组
     sidebar: [
-      g('第一次用', 'Get started', ['install', 'backend', 'first-pose', 'main-window']),
+      g('第一次用', 'Get started', ['install', 'backend', 'first-pose', 'main-window', 'playground']),
       g('把姿势调准', 'Get the pose right', ['hints', 'tuning', 'joints', 'extra-views']),
       g('拍出来', 'Take the shot', ['camera', 'lighting', 'composition']),
       g('存起来', 'Keep your work', ['library', 'export', 'brio-edits']),

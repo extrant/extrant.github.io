@@ -1,18 +1,45 @@
 ---
 title: 'Match the photo''s camera'
-description: 'Put the GPose camera where the photo was taken from.'
+description: 'One click puts the GPose camera where the photo was taken from, so the shot is framed the same way.'
 ---
 
-Buttons at the bottom of the main window:
+import { Steps } from '@astrojs/starlight/components';
 
-- **Match camera** (camera icon): moves the GPose camera to the photo's position, distance and angle. Needs the Posegraph HTTP service (Settings, on by default). Clicking it offers three options:
-  - **Normal**: matches the photo as it is.
-  - **Roll right / roll left**: for portrait shots. The game keeps rendering in landscape and the camera rolls 90° (ReShade's SSAO and depth of field don't break the way they do in portrait mode), so the photo's width spans the game's height and the person fills the screen.
-    With roll right the person's head points left in the game, with roll left it points right; the framing guide and photo reference lie down with it, and screenshots are turned back upright. The composition window shows which mode is on and can switch back to normal.
-- **Photo focal length** (the button such as "25mm" next to Match camera): the full-frame equivalent focal length used for recognition; camera matching takes its angle of view and distance from it.
-  A photo's EXIF focal length is used when present, otherwise the depth model estimates it from the image; close-ups and plain studio backdrops are often guessed too wide, and long-lens portraits aren't recognized as such.
-  If the person looks distorted or the matched camera is too wide, pick 24 / 35 / 50 / 85 / 135mm or type one in: the photo is recognized again with it and saved in the recognition cache, so it stays next time; "Auto" switches back.
+<Steps>
 
-After matching, the status text at the bottom of the Recognize page shows the camera position and framing error (0.4 cm and 6.2% here):
+1. [Apply the pose](../first-pose/) to your character first.
+2. Click **Match camera** (camera icon) at the bottom of the Recognize page.
+3. For landscape images choose **Normal**. For portrait shots choose **Roll right** or **Roll left**, explained below.
+
+</Steps>
+
+Afterwards the status text at the bottom shows the camera position and framing error, 0.4 cm and 6.2% here:
 
 ![Camera matching](../../../assets/ingame-arms-open.jpg)
+
+:::note
+Nothing happens? Check that the **Posegraph HTTP service** is on in Settings. It is by default.
+:::
+
+## Distorted person or camera too wide: change the focal length
+
+The angle of view and distance come from the photo's focal length. It is read from the photo's EXIF data when present and estimated from the image otherwise. **Close-ups and plain studio backdrops are often guessed too wide, and long-lens portraits aren't recognized as such.**
+
+<Steps>
+
+1. Click the button next to Match camera that shows a focal length, such as "25mm".
+2. Pick 24 / 35 / 50 / 85 / 135mm, or type a full-frame equivalent.
+3. The photo is recognized again with it, and the value is remembered the next time you open it.
+
+</Steps>
+
+"Auto" switches back.
+
+## Portrait shots: roll right and roll left
+
+The camera rolls 90°, so the photo's width spans the game's height and the person fills the screen. The game keeps rendering in landscape, so ReShade's SSAO and depth of field don't break the way they do in portrait mode.
+
+- **Roll right**: the person's head points left in the game.
+- **Roll left**: it points right.
+
+The framing guide and photo reference lie down with it, and **screenshots are turned back upright automatically**. The [Composition page](../composition/) shows which mode is on and can switch back to normal.

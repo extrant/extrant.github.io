@@ -1,17 +1,26 @@
 ---
 title: 'Keep Brio edits in the library'
-description: 'Bones you changed in Brio come back the next time you open the image.'
+description: 'Prefer turning bones in Brio? One click keeps those changes with the image.'
 ---
 
-If you rotate bones in Brio after applying a pose, the Recognize page shows "Detected N bones changed in Brio" at the top:
+import { Steps } from '@astrojs/starlight/components';
 
-- **Keep as correction and save to library** turns the edits into joint offsets on the 3D tab (the same thing as dragging bones there)
-  and saves them in this image's correction. They come back the next time you open the image, re-applying after changing Tuning values
-  no longer wipes them, and you can keep fine-tuning them on the 3D tab.
-- **Ignore** takes the current pose as the new baseline; you'll be told again only after further edits.
+<Steps>
 
-Poses changed with "Edit in game" ([Edit the pose in game](../editor/)) are saved into the correction as soon as you click
-"Done"; you don't need this bar for them.
+1. After applying a pose, rotate bones in Brio as usual.
+2. Go back to the Recognize page. It shows "Detected N bones changed in Brio" at the top.
+3. Click **Keep as correction and save to library**.
 
-Only body bone rotations are kept. Face bones and bone positions or scale are not; helper bones such as shoulders and elbows follow their
-main bones automatically, so edits to helper bones alone can't be kept either.
+</Steps>
+
+The edits come back the next time you open this image. Changing Tuning values and applying again no longer wipes them, and you can keep fine-tuning on the 3D tab.
+
+If you don't want to keep them, click **Ignore**: the current pose becomes the new baseline and you're told again only after further edits.
+
+## What can't be kept
+
+- Face bones.
+- Bone positions and scale; only body bone rotations are kept.
+- Edits to helper bones alone, such as shoulders and elbows. They follow their main bones automatically.
+
+Poses changed with [Edit in game](../editor/) are already saved when you click "Done"; you don't need this bar for them.

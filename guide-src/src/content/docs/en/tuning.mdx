@@ -1,14 +1,38 @@
 ---
 title: 'Tune the pose with sliders'
-description: 'Amplitude, stance, hand contact and overall rotation.'
+description: 'Start here when the pose is off as a whole: too strong, leaning, feet in the air. If only one joint is wrong, see the next page.'
 ---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## How to do it
+
+<Steps>
+
+1. Open the **Tuning** tab and find the matching line in the table below.
+2. Drag the slider and watch the character. Went too far? Right-click the slider to reset it.
+3. Click **Save correction** at the top to store the values with this image. It also tells you when changes aren't saved yet.
+
+</Steps>
 
 ![Tuning tab](../../../assets/en/tut-tuning.png)
 
-- **Amplitude**: 1 = as in the photo, below 1 calmer, above 1 stronger. Right-click a slider to reset it.
-- **Hand contact compensation**: keeps hands on the head, chest or hips (your race's proportions differ from the person in the photo).
-- **Stance**: gravity correction (straightens the body when the photo's camera is tilted), snapping to the ground, and "Flatten planted feet" (feet standing on the ground are laid flat like in game; only the foot turns, the legs stay).
-  **Turn off snapping for jumps and mid-air poses.**
-- **Helper bones**: how strongly the skin helpers at elbows, knees, shoulders etc. follow.
-- **Whole-body rotation / offset**: when the whole person leans or needs raising or lowering (someone sitting on a chair), rotate around the hips or move everything; camera matching turns and moves with the person, so the framing still matches the photo.
-- New images start from the defaults; keep this image's values with **Save correction** at the top, which also tells you about unsaved changes.
+## What you see, what to adjust
+
+| What you see | Adjust |
+|---|---|
+| The pose is too strong or too timid | **Amplitude**: 1 is the photo as it is, below 1 calmer, above 1 stronger |
+| A hand drifts off the head, chest or hip | **Hand contact compensation**: your race's proportions differ from the person in the photo; this keeps contact |
+| The photo was tilted and the body leans | **Stance → gravity correction** straightens it |
+| The feet don't reach the ground | **Stance → snap to ground** |
+| A planted foot is angled | **Stance → Flatten planted feet**: turns only the foot, not the leg |
+| The whole person leans, or needs raising or lowering (sitting on a chair, for example) | **Whole-body rotation / offset**: turns around the hips or moves everything |
+| Skin at elbows, knees or shoulders looks odd | **Helper bones**: how strongly they follow |
+
+:::caution[Jumps and mid-air poses]
+Turn off **Snap to ground**, or the person gets pushed to the floor.
+:::
+
+You can turn and move the whole person even after "Match camera": the camera follows, so the framing still matches the photo.
+
+Every new image starts from the defaults; nothing carries over from the last one.

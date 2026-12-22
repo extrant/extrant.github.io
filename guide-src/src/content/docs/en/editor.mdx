@@ -1,41 +1,75 @@
 ---
 title: 'Edit the pose in game'
-description: 'Drag control points right on the character.'
+description: 'Drag points right on the character. Faster than turning joints one by one when a lot is off.'
 ---
 
+import { Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
+import Playground from '../../../components/Playground.astro';
 
-When a recognized pose is almost right, you don't have to fix it on the small stick figure of the 3D tab: drag points on the
-character right in the game. Enter GPose, select the character and click **Edit in game** at the top of the **3D tab**. A set of
-dots (control points) appears on the character and the editor panel opens in the main window. An illustrated tutorial opens the
-first time (hold its button for 5 seconds to close it); open it again any time with **Tutorial**.
+<Steps>
 
-![Editor panel](../../../assets/en/tut-editor.png)
+1. Enter GPose, select the character and click **Edit in game** at the top of the **3D tab**. A set of dots appears on the character.
+2. **Hold a dot and drag it.** Drag a hand and the whole arm follows; drag the pelvis and the whole body follows.
+3. Click **Done** at the top of the main window. The changes are stored with this image and come back the next time you open it.
 
-## Control points
-
-- **Blue** are hands and feet: drag one and the whole arm / leg follows (IK). **Green** are elbows and knees: which way they bend.
-  **White** are pelvis, waist, chest, neck and head: waist / chest / neck / head turn toward the mouse, the pelvis moves the whole body.
-  **Purple** are shoulders and toes.
-- Selecting a hand shows its five finger points: drag a fingertip toward the palm to curl, outward to straighten. Selecting the head
-  or neck shows the gaze point; drag it to change where the eyes look.
-- The **neck** point (below the back of the head) turns only the neck and the head follows; the **head** point turns neck and head
-  together. If this character has Brio's "Face control" on, the game turns head, neck and gaze toward the camera every frame and
-  your changes get turned back: switch it off in Brio first.
-- A dot turning yellow / red means the joint is beyond the usual range of game animations; tick "Keep within normal range" to limit it.
-
-## Controls
+</Steps>
 
 <Clip name="editor-drag" alt="Hold the hand and drag; the whole arm follows" width={996} height={390} />
 
-- **Click** to select (an orange ring appears), **press and drag** for free mode. Hold Shift while dragging for fine control;
-  right-click cancels the drag.
-- With a point selected press **G to move** or **R to rotate**, then move the mouse; left-click or Enter confirms, right-click or Esc
-  cancels. You can type a number: centimeters for moving, degrees for rotating (e.g. R, Z, 9, 0 turns 90° around Z).
-- **P** pins the selected hand / foot (square marker; it stays put when the body moves; both feet are pinned by default), **M** mirrors
-  this side to the other, "Symmetric editing" moves both sides together. **Esc** deselects.
-- The row at the top of the main window: **Done** (green), **Undo / Redo**, **Discard** (red), **Tutorial**. Undo / redo are buttons
-  only, not Ctrl+Z: Brio uses Ctrl+Z too and would undo your free camera.
-- Click **Done** when finished: the edits are saved into this image's correction (joint rotations, the whole-body position and the
-  gaze) and come back the next time you open it. **Discard** (click twice) throws away all edits of this session and puts the
-  character back.
+## Try it
+
+Practise on a wooden figure first; the controls and keys are the same as in game:
+
+<Playground station="edit" />
+
+It has no fingers, gaze or hand snapping; everything else works the same way.
+
+## What each color does
+
+| Color | Body part | What dragging does |
+|---|---|---|
+| **Blue** | Hands, feet | The whole arm or leg follows |
+| **Green** | Elbows, knees | Changes only which way they bend; the hand or foot stays |
+| **White** | Pelvis | Moves the whole body |
+| **White** | Waist, chest, neck, head | Turns toward the mouse |
+| **Purple** | Shoulders, toes | Adjusts just that part |
+
+Selecting some points shows more:
+
+- **A hand** shows five finger points. Drag a fingertip toward the palm to curl it, outward to straighten it.
+- **The head or neck** shows the gaze point; drag it to change where the eyes look.
+
+The **neck** point turns only the neck and the head follows; the **head** point turns both.
+
+A dot turning yellow or red means the joint is beyond the usual range of game animations. Tick "Keep within normal range" to limit it.
+
+## Keys
+
+Click a dot to select it first; an orange ring appears around it.
+
+| Key | What it does |
+|---|---|
+| **G** | Move, following the mouse |
+| **R** | Rotate |
+| Numbers | Type an exact value: centimeters for moving, degrees for rotating. R, Z, 9, 0 turns 90° around Z |
+| Left-click, Enter | Confirm |
+| Right-click, Esc | Cancel this change |
+| Hold **Shift** | Drag more slowly for fine control |
+| **P** | Pin the selected hand or foot so it stays put when the body moves. Both feet are pinned by default |
+| **M** | Mirror this side to the other |
+
+"Symmetric editing" moves both sides together. For exact moves in one direction see [Axis lock and angles](../editor-axes/).
+
+## Done, undo and discard
+
+![Editor panel](../../../assets/en/tut-editor.png)
+
+- **Done** saves into this image's correction: joint rotations, the whole-body position and the gaze.
+- **Undo / Redo** are buttons only, not Ctrl+Z: Brio uses Ctrl+Z too and would undo your free camera.
+- **Discard**: click twice to throw away all edits of this session and put the character back.
+- **Tutorial** shows the illustrated tutorial again. It opens by itself the first time; hold its button for 5 seconds to close it.
+
+:::caution[Head and gaze turn back by themselves?]
+If this character has Brio's "Face control" on, the game turns head, neck and gaze toward the camera every frame. Switch it off in Brio first.
+:::

@@ -1,24 +1,58 @@
 ---
 title: 'Correct a video motion'
-description: 'Fix a frame or a stretch on the timeline.'
+description: 'Stop on the wrong frame, fix it in Brio, and the motion around it blends in by itself.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Fix what recognition got wrong (fingers especially) by hand; corrections are saved in the clip and kept when rebuilding for another race. Open "Timeline corrections" below the player:
+## Fix a frame
 
 <Steps>
 
-1. Pause on the frame to fix and move bones directly in **Brio**.
-2. The panel says "The pose at x s was changed in Brio"; click **Keep as correction** and that frame becomes a keyframe (a diamond on the track). "Revert" discards the change.
-3. Select a keyframe to change its "Range": **Ease in and out** (over the transition time on each side: fully corrected close to the keyframe, then blending back to the original motion)
-   or **Hold to next** (held until the next keyframe of these bones). You can also remove the correction on a single bone.
-4. **Copy correction** copies the selected keyframe's change, which follows the original motion wherever you paste it; **Copy pose** copies how a bone group looks on the current frame
-   (left hand, right hand, both hands, arms, head and neck, whole body) and pastes it as is - use this when you need the same hand gesture many times.
-5. **Paste to current frame**, or mark a range with "In" and "Out" and **Paste to range**: held across the range, fading out after the out point.
-6. On the track, click empty space to jump to that frame, drag a diamond to move it, right-click a diamond to copy or delete it; undo if you change your mind, redo if you undid too much.
+1. Open **Timeline corrections** below the player and pause on the frame to fix.
+2. Move bones directly in **Brio**.
+3. When it says "The pose at x s was changed in Brio", click **Keep as correction**. That frame becomes a keyframe, a diamond on the track.
 
 </Steps>
 
-Each change only rebuilds the affected frames (a few dozen frames take a second or two). The first correction after opening an older clip rebuilds the whole clip once to read the character's current bone lengths.
-Face bones and helper bones such as shoulders and elbows can't be kept (helper bones follow the main bones automatically).
+"Revert" discards the change instead. Each change only rebuilds the affected frames; a few dozen take a second or two.
+
+The first correction after opening an older clip rebuilds the whole clip once to read the character's current bone lengths.
+
+## Choose how long it lasts
+
+Select a keyframe and change its "Range":
+
+- **Ease in and out**: works over the transition time on each side. Close to the keyframe it is fully corrected, then blends back to the original motion.
+- **Hold to next**: held until the next keyframe of these bones.
+
+You can also remove the correction on a single bone.
+
+## Use a correction elsewhere
+
+First choose what to copy:
+
+| | What it copies | Good for |
+|---|---|---|
+| **Copy correction** | The selected keyframe's change, which follows the original motion wherever you paste it | The same mistake appearing again and again |
+| **Copy pose** | How a bone group looks on the current frame, pasted as is: left hand, right hand, both hands, arms, head and neck, or whole body | The same hand gesture used many times |
+
+Then choose where to paste:
+
+- **Paste to current frame**: just this frame.
+- **Paste to range**: mark a range with "In" and "Out" first. It is held across the range and fades out after the out point.
+
+## On the track
+
+| Action | Effect |
+|---|---|
+| Click empty space | Jump to that frame |
+| Drag a diamond | Change its time |
+| Right-click a diamond | Copy or delete it |
+
+Undo if you change your mind, redo if you undid too much.
+
+## Good to know
+
+- Corrections are saved in the clip and kept when it is rebuilt for another race.
+- Face bones and helper bones such as shoulders and elbows can't be kept; helper bones follow the main bones automatically.

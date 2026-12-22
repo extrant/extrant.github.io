@@ -1,28 +1,30 @@
 ---
 title: 'One image per character'
-description: 'Bind an image to each GPose character and apply them together.'
+description: 'Give each GPose character its own image and pose them all at once.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Click **Characters** in the main window's left navigation. The list sits inside the main window; **Pop out** at the top right opens it as its own window (docked to the right of the main window by default) so you can see it next to the Recognize page.
-The top of the window has two modes: **Split** (one image per character) and **Merge** (the people in one image go to several characters).
-
-## Split: one image per character
-
-![Character list](../../../assets/en/tut-split.png)
-
 <Steps>
 
-1. In GPose the list shows every character you can pose.
-2. **Drag an image from the library onto the box** to the left of a character, one image per character.
-3. Click **Apply all**: each image uses its own saved correction (or the defaults), and extra views are fused automatically.
-4. To fine-tune one character, click **Edit**: the main window switches to the Recognize page with that character selected and its image open. Save the correction on the 3D tab when you're done.
+1. Enter GPose, click **Characters** in the main window's left navigation and choose **Split** at the top. The list shows every character you can pose.
+2. **Drag an image from the library onto the box** to the left of a character, one image each.
+3. Click **Apply all**.
 
 </Steps>
 
-Bindings only last for the current GPose session.
+![Character list](../../../assets/en/tut-split.png)
 
-Three characters, one image each, after "Apply all":
+Each image uses its own saved correction, or the defaults if it has none. Extra views are fused automatically.
 
 ![Several characters posed together](../../../assets/ingame-split.jpg)
+
+## Fine-tune one of them
+
+Click **Edit** on that row. The main window switches to the Recognize page with that character selected and its image open. Save the correction on the 3D tab when you're done.
+
+## Good to know
+
+- Bindings only last for the current GPose session.
+- **Pop out** at the top right opens the list as its own window next to the Recognize page, docked to the right of the main window by default.
+- If the people are all in one image, use **Merge** instead; see [Several people in one image](../group-photo/).
