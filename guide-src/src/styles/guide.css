@@ -1,0 +1,30 @@
+/* 和更新日志页同一套：浅灰、黑、钴蓝 */
+:root {
+  --sl-font: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --sl-content-width: 46rem;
+  --sl-color-accent-low: #1a2458; --sl-color-accent: #3f5bf0; --sl-color-accent-high: #b9c4ff;
+  --sl-color-white: #f4f3ee; --sl-color-gray-1: #e4e3dd; --sl-color-gray-2: #c3c3c0; --sl-color-gray-3: #91929a; --sl-color-gray-4: #5a5c67; --sl-color-gray-5: #34363f; --sl-color-gray-6: #1d1f27; --sl-color-black: #101218;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d5dbfb; --sl-color-accent: #2541d8; --sl-color-accent-high: #16257c;
+  --sl-color-white: #101218; --sl-color-gray-1: #1d1f27; --sl-color-gray-2: #34363f; --sl-color-gray-3: #565862; --sl-color-gray-4: #85868c; --sl-color-gray-5: #c2c1bb; --sl-color-gray-6: #e2e1da; --sl-color-gray-7: #ecebe5; --sl-color-black: #f5f4ef;
+  --sl-color-bg-nav: #ecebe5; --sl-color-bg-sidebar: #ecebe5;
+}
+.site-title { font-weight: 900; }
+.content-panel h1, .sl-markdown-content :is(h2, h3) { font-weight: 900; text-wrap: balance; }
+.sl-markdown-content :is(p, li) { text-wrap: pretty; }
+.sl-markdown-content img:not(.bare) { border: 1px solid var(--sl-color-gray-5); }
+.sidebar-content .large { font-weight: 900; }
+.clip { margin: 1.5rem 0; }
+.clip video { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); background: #101218; cursor: pointer; }
+.clip figcaption { margin-top: .5rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+/* 首页：按情况选路线 */
+.sl-markdown-content .routes { list-style: none; margin: 2rem 0 3rem; padding: 0; border-top: 4px solid var(--sl-color-white); }
+.sl-markdown-content .routes > li { margin: 0; padding: 1.1rem 0; border-bottom: 1px solid var(--sl-color-gray-5); }
+.routes > li > p { margin: 0 !important; } .routes > li > p:first-child { font-size: var(--sl-text-xl); line-height: 1.4; }
+.sl-markdown-content .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+.sl-markdown-content .pairs figure { margin: 0; } .pairs figure > p { display: grid; grid-template-columns: 3fr 5fr; gap: 4px; }
+.sl-markdown-content .pairs img { width: 100%; height: 13rem; object-fit: cover; border: 0; margin: 0; }
+.pairs figcaption { margin-top: .5rem !important; font-size: var(--sl-text-sm); }
+@media (max-width: 40rem) { .sl-markdown-content .pairs { grid-template-columns: minmax(0, 1fr); } }
+:root:lang(en) { --sl-font: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }

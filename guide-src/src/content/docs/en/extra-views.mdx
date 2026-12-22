@@ -1,0 +1,27 @@
+---
+title: 'Add a side view to fix depth'
+description: 'The best fix when a limb points the wrong way in depth.'
+---
+
+The hardest thing to tell from a single photo is depth: is the hand in front of the body or behind it, is the leg raised
+forward or to the side? If you have **the same pose from another angle**, attach it as an extra view. The plugin fuses it
+automatically and only corrects depth; **the pose you see in the main image stays the same**.
+
+In the library, right-click the main image → **Extra views** (or use the extra views button at the top of the Recognize page):
+
+![Extra views menu](../../../assets/en/tut-aux.png)
+
+- **Add from files** / **Paste from the clipboard**, or attach other images selected in the library. Extra views don't show up in the library grid.
+- Images named "main-1", "main-2" are attached to "main" automatically when imported.
+- The menu shows the detected camera angle (left / right / back / almost the same angle) and warns when an image doesn't match the main pose.
+- Untick "Use extra views" on the 3D tab to compare.
+
+What makes a good extra view:
+
+| Good | Not helpful |
+|---|---|
+| A **side view** at about 90° | A back view (same depth axis as the front) |
+| Full body, the same pose | Less than 30° from the main image |
+| Camera roughly at eye level | Images where an AI changed the pose (you'll get a "doesn't match" warning) |
+
+When generating a side view with AI, ask for "exactly the same pose, the same hands and feet on each side, a 90° side view with the camera at chest height", then check that left and right weren't swapped.

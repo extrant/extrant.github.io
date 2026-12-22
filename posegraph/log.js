@@ -4,10 +4,10 @@
   const root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const LOCAL = 'changelog.json';                                  // 随页面一起放的副本：GitHub 连不上时用
   const REMOTE = 'https://raw.githubusercontent.com/extrant/Posegraph/main/Posegraph/Changelog/changelog.json';   // 发版后自动是最新的
-  const TUTORIAL = 'https://github.com/extrant/Posegraph/blob/main/docs/tutorial/';
+  const TUTORIAL = 'guide/';
   const T = {
-    zh: { log: '更新日志', get: 'GitHub 下载', guide: '使用教程', qq: 'QQ 群', open: '全部展开', close: '全部收起', other: 'English', doc: 'Posegraph 更新日志', what: '把照片、插画里的姿势，搬到你的 FF14 角色身上。', can: '现在能做什么', times: n => n + ' 个版本', cut: '重新切一次', fail: '日志没有加载出来，可以直接看 GitHub 发布页。', book: 'README.zh-CN.md' },
-    en: { log: 'Changelog', get: 'Download on GitHub', guide: 'Tutorial', qq: 'QQ group', open: 'Expand all', close: 'Collapse all', other: '中文', doc: 'Posegraph changelog', what: 'Turns a photo or an illustration into a pose for your FFXIV character.', can: 'What it can do now', times: n => n + (n > 1 ? ' releases' : ' release'), cut: 'Cut it again', fail: 'The changelog could not be loaded. See the releases on GitHub instead.', book: 'README.md' },
+    zh: { log: '更新日志', get: 'GitHub 下载', guide: '使用教程', qq: 'QQ 群', open: '全部展开', close: '全部收起', other: 'English', doc: 'Posegraph 更新日志', what: '把照片、插画里的姿势，搬到你的 FF14 角色身上。', can: '现在能做什么', times: n => n + ' 个版本', cut: '重新切一次', fail: '日志没有加载出来，可以直接看 GitHub 发布页。', book: '' },
+    en: { log: 'Changelog', get: 'Download on GitHub', guide: 'Tutorial', qq: 'QQ group', open: 'Expand all', close: 'Collapse all', other: '中文', doc: 'Posegraph changelog', what: 'Turns a photo or an illustration into a pose for your FFXIV character.', can: 'What it can do now', times: n => n + (n > 1 ? ' releases' : ' release'), cut: 'Cut it again', fail: 'The changelog could not be loaded. See the releases on GitHub instead.', book: 'en/' },
   };
   /* 现在能做什么：按上线先后排，点了到那一版。有大功能时在这里加一行 */
   const CAN = [

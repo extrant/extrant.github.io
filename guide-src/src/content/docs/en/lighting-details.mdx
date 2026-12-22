@@ -1,0 +1,59 @@
+---
+title: 'Lighting: adjust each light'
+description: 'Direction, distance, color, shape and effects.'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+[Pick a setup](../lighting/) first, then click a light in the list and adjust it below.
+
+## The selected light
+
+- **Type**: point (glows in every direction), spot (a cone), flat (a square of parallel light) or light tube (a long glowing tube that leaves a
+  long streak in the eyes); **Shadows** makes it cast shadows (costs performance).
+- **Direction ball**: drag the dot to change where the light comes from (seen from the camera, right is the right of the picture). Filled means
+  the light is in front of the character, hollow means behind; the button below switches front and back.
+- **Distance**, **brightness** and **color**: "Color temperature" (drag the K value; overall warm / cool applies) or "Custom color" (pick
+  anything, with preset swatches below). Clicking a swatch under "Photo colors" applies that color to the selected light.
+- Three folds below, each showing its current value on the right:
+  - **Light shape**: reach (linear: reaches far into the background, like a big window; square: a real lamp; cubic: only nearby, like a candle
+    or desk lamp), beam angle and edge softness; flat lights can also rotate and throw the beam at a slant (light slanting in through a window);
+    light tubes set their length and orientation.
+  - **Pattern**: see [Gobos: projected patterns](../gobos/).
+  - **Effects and advanced**: flicker, pulse, orbit, color cycle, **Alternating strobe** (the lights of a set take turns, like red and blue police
+    lights) and **Lightning** (dark most of the time, a burst of flashes every few seconds); plus scenery shadows (experimental) and a
+    specular switch (turn it off for fill and ambient lights to brighten without extra reflections).
+
+:::caution
+**Warning**: alternating strobe and lightning flash quickly and may trigger photosensitive epilepsy. Please don't use them if you are
+sensitive to flashing light, and take care when sharing screenshots or recordings.
+:::
+
+![The selected light with a custom color](../../../assets/en/tut-light-color.png)
+
+## Buttons along the top
+
+- **Undo / redo**: the ↶ / ↷ buttons in the window; the lighting and 3D lighting windows share one history. Posegraph doesn't use
+  Ctrl+Z: Brio uses it too and would undo your camera.
+- **Re-place**: after the character moves or changes pose, click to re-read the face position and direction.
+- **Place lights on screen** (pointing hand): drag lights right in the game view. Drag a light to circle the face, Shift+drag to change its
+  distance; click a light to select it and drag the selected light's diamond to aim it. The mouse wheel stays with the game.
+- **3D lighting** (cube): a separate window docked to the right of the lighting window that shows every light, the character and the camera:
+  drag a light to move it, drag the diamond to turn the light head; switch between camera view, front, side and top. The ball at the top right
+  previews the lighting ratio.
+- **Save to this image** (disk): stores the current lights with the main window's image; they are restored whenever that image's pose is
+  applied. Saved lights can be updated or deleted.
+- **Options** (cog):
+  - **Follow camera**: the lights turn with the camera; **Follow character**: they are placed again when Posegraph changes the character's
+    pose or the character is moved or turned.
+  - **Light area**: face / half body / full body. "Auto" (the default) follows how much the game camera shows; for larger areas the lights move
+    further away and widen so the whole character is lit.
+  - **Light who**: one person (only the character chosen in the main window); as a group (one set of lights covering everyone, for consistent
+    light); each person; auto (people within about 2.5 m share a set, people further away get their own). With many people and lights, the
+    groups furthest from the camera are left unlit first (the window says so). With several sets, pick one under "Adjust" to change only that
+    set; "Same as the other sets" undoes the separate changes.
+  - **Remove all lights** (can be undone).
+
+<Clip name="light-drag" alt="Drag the key light around the face in 3D lighting; the ball at the top right follows" width={600} height={900} />
+
+Status messages appear in the lighting window's title bar. Lights are removed automatically when you leave GPose.

@@ -1,0 +1,27 @@
+---
+title: 'Hand snapping: rest a hand on the body'
+description: 'Hand snapping and "Place on body part".'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+Touching a face, a hand on a shoulder or the hip, holding someone's arm... poses where a hand rests on a body are hard to recognize
+from a single photo. The editor has two ways to put the hand there:
+
+- **Hand snapping**: with it ticked, drag a hand near a body (yours or another character in GPose) and the palm settles on it while
+  the fingers follow the surface; hand and fingers don't sink in. The small green circle marks the contact. Hold Alt while dragging to
+  toggle it temporarily. **Fit** goes from "Loose" (a small gap) to "Pressed" (palm and finger pads press into the skin a little);
+  soft areas such as the buttocks, chest, belly and thighs are pressed a bit more automatically.
+- **Place on body part…** (experimental, yellow exclamation mark next to the button): select a hand, click it, move the mouse over a
+  body to highlight the part under the cursor, and click; the hand places itself there. Esc or right-click cancels.
+
+<Clip name="editor-snap" alt="Pose it roughly first, then use Place on body part" width={996} height={390} />
+
+Recommended use of "Place on body part": **first pose the hand roughly near the spot with the palm facing it, then click
+"Place on body part"**. It only refines your pose, keeping your hand direction and elbow as much as possible with the elbow hanging
+naturally; it moves only that arm and never bends or turns the body. When the spot is out of reach, or only reachable by twisting the
+wrist / shoulder unnaturally, nothing moves and the status text at the bottom of the main window explains why (e.g. use the other hand, move the two closer, pose the
+hand roughly there first). Not happy? Click "Undo" at the top.
+
+While a hand rests on a surface, **P** pins it to the surface (diamond marker): on your own body the hand then follows when you turn
+the chest or bend over.

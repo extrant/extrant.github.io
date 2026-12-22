@@ -1,0 +1,16 @@
+{
+  "name": "posegraph-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node_modules\\node\\bin\\node.exe node_modules/astro/bin/astro.mjs dev",
+    "build": "node_modules\\node\\bin\\node.exe node_modules/astro/bin/astro.mjs build"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "node": "22.24.0"
+  }
+}

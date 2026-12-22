@@ -1,0 +1,17 @@
+---
+title: 'Keep Brio edits in the library'
+description: 'Bones you changed in Brio come back the next time you open the image.'
+---
+
+If you rotate bones in Brio after applying a pose, the Recognize page shows "Detected N bones changed in Brio" at the top:
+
+- **Keep as correction and save to library** turns the edits into joint offsets on the 3D tab (the same thing as dragging bones there)
+  and saves them in this image's correction. They come back the next time you open the image, re-applying after changing Tuning values
+  no longer wipes them, and you can keep fine-tuning them on the 3D tab.
+- **Ignore** takes the current pose as the new baseline; you'll be told again only after further edits.
+
+Poses changed with "Edit in game" ([Edit the pose in game](../editor/)) are saved into the correction as soon as you click
+"Done"; you don't need this bar for them.
+
+Only body bone rotations are kept. Face bones and bone positions or scale are not; helper bones such as shoulders and elbows follow their
+main bones automatically, so edits to helper bones alone can't be kept either.

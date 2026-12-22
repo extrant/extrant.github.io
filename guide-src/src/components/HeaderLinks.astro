@@ -1,0 +1,9 @@
+---
+const en = Astro.currentLocale === 'en';
+---
+<a class="hl" href="/posegraph/">{en ? 'Changelog' : '更新日志'}</a>
+<a class="hl" href="https://github.com/extrant/Posegraph">GitHub</a>
+<style>
+  .hl { color: var(--sl-color-white); font-weight: 700; font-size: var(--sl-text-sm); text-decoration: none; white-space: nowrap; }
+  .hl:hover { color: var(--sl-color-text-accent); }
+</style>

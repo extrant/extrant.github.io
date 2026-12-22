@@ -1,0 +1,23 @@
+---
+title: 'Several people in one image'
+description: 'Give each person in a group photo to a character.'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+For group photos, use **Merge** mode: click **Characters** in the left navigation and choose **Merge** at the top.
+
+<Steps>
+
+1. Open the group photo in the main window. When it finds two or more people, the Recognize page says so and "Characters" in the navigation gets a yellow mark: go to the Characters page and click **Merge** at the top (if Merge is already selected you go straight in).
+2. Mark out each person, either way:
+   - **Auto draft**: pick the detector next to it (Auto / Photo / Illustration) and click "Auto draft". It finds the people, recognizes them and turns the result into paint; then fix mistakes in the paint window.
+   - **Paint**: open the paint window. Each person gets a layer; paint a rough area (the visible part plus the hidden part) and the painted area becomes that person's box. Rough is fine, but cover the whole person, including visible hands and feet.
+3. Tick the people to recognize and click **Recognize (N)**: they are recognized together with the same image and camera.
+4. Pick a GPose actor for each person and click **Apply all (N)**.
+5. To fine-tune one person, click **Edit** on their row: the main window switches to them, and each person keeps their own adjustments.
+6. Tick **Replicate positions** to place them as in the photo; you can set one person as the position base (their actor stays put and the others are placed around them).
+
+</Steps>
+
+If the group comes out tilted, fix it with the overall rotation / offset on the Adjust tab, or click bones to fix them. If the backend says it is too old for merge mode, update it on the settings tab and restart it.

@@ -1,0 +1,21 @@
+---
+title: 'Fine-tune joints in the 3D tab'
+description: 'Check from the side and turn a single joint.'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+![3D tab](../../../assets/en/tut-3d.png)
+
+- Drag to rotate, scroll to zoom, drag with the right or middle button to pan, double-click to reset the view. Looking from the side reveals depth problems you can't see in the photo.
+- **Click a joint** to select it: three rotation rings appear on it (red, green and blue, one per axis; drag a ring to rotate, like in Brio), and sliders for that joint (manual offsets) appear below.
+
+![Rotation rings](../../../assets/en/tut-rings.png)
+
+<Clip name="joint" alt="Drag empty space to look around, click the arm, then drag the blue ring to lower it" width={810} height={870} />
+
+- Yellow / red dots mark joints whose angles are outside the usual in-game range and may clip.
+- When you're happy, click **Save correction** at the top left: the offsets and the Tuning tab's values are stored with this
+  image and restored the next time you open it.
+- **Edit in game** at the top of the tab lets you drag points on the character right in GPose, and **Tutorial** explains it with
+  pictures; see [Edit the pose in game](../editor/).

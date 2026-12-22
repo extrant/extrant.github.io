@@ -1,0 +1,28 @@
+---
+title: 'One image per character'
+description: 'Bind an image to each GPose character and apply them together.'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Click **Characters** in the main window's left navigation. The list sits inside the main window; **Pop out** at the top right opens it as its own window (docked to the right of the main window by default) so you can see it next to the Recognize page.
+The top of the window has two modes: **Split** (one image per character) and **Merge** (the people in one image go to several characters).
+
+## Split: one image per character
+
+![Character list](../../../assets/en/tut-split.png)
+
+<Steps>
+
+1. In GPose the list shows every character you can pose.
+2. **Drag an image from the library onto the box** to the left of a character, one image per character.
+3. Click **Apply all**: each image uses its own saved correction (or the defaults), and extra views are fused automatically.
+4. To fine-tune one character, click **Edit**: the main window switches to the Recognize page with that character selected and its image open. Save the correction on the 3D tab when you're done.
+
+</Steps>
+
+Bindings only last for the current GPose session.
+
+Three characters, one image each, after "Apply all":
+
+![Several characters posed together](../../../assets/ingame-split.jpg)

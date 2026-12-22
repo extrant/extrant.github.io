@@ -1,0 +1,18 @@
+---
+title: 'Match the photo''s camera'
+description: 'Put the GPose camera where the photo was taken from.'
+---
+
+Buttons at the bottom of the main window:
+
+- **Match camera** (camera icon): moves the GPose camera to the photo's position, distance and angle. Needs the Posegraph HTTP service (Settings, on by default). Clicking it offers three options:
+  - **Normal**: matches the photo as it is.
+  - **Roll right / roll left**: for portrait shots. The game keeps rendering in landscape and the camera rolls 90° (ReShade's SSAO and depth of field don't break the way they do in portrait mode), so the photo's width spans the game's height and the person fills the screen.
+    With roll right the person's head points left in the game, with roll left it points right; the framing guide and photo reference lie down with it, and screenshots are turned back upright. The composition window shows which mode is on and can switch back to normal.
+- **Photo focal length** (the button such as "25mm" next to Match camera): the full-frame equivalent focal length used for recognition; camera matching takes its angle of view and distance from it.
+  A photo's EXIF focal length is used when present, otherwise the depth model estimates it from the image; close-ups and plain studio backdrops are often guessed too wide, and long-lens portraits aren't recognized as such.
+  If the person looks distorted or the matched camera is too wide, pick 24 / 35 / 50 / 85 / 135mm or type one in: the photo is recognized again with it and saved in the recognition cache, so it stays next time; "Auto" switches back.
+
+After matching, the status text at the bottom of the Recognize page shows the camera position and framing error (0.4 cm and 6.2% here):
+
+![Camera matching](../../../assets/ingame-arms-open.jpg)

@@ -1,0 +1,25 @@
+---
+// 代替 gif：静音循环的短视频，滚到了才加载和播放；点一下暂停。系统设了「减少动态效果」时不自动播
+interface Props { name: string; alt: string; width: number; height: number }
+const { name, alt, width, height } = Astro.props;
+const lang = Astro.currentLocale === 'en' ? 'en' : 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + `/clips/${lang}/${name}`;
+---
+<figure class="clip not-content">
+  <video {width} {height} style={`max-width: ${Math.round(width / 1.5)}px`} muted loop playsinline preload="none" poster={base + '.webp'} aria-label={alt} data-src={base + '.mp4'}></video>
+  <figcaption>{alt}</figcaption>
+</figure>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+    const v = target as HTMLVideoElement;
+    if (isIntersecting && !v.src) v.src = v.dataset.src!;
+    if (still || v.dataset.paused) return;
+    if (isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause();
+  }), { threshold: 0.35 });
+  document.querySelectorAll<HTMLVideoElement>('.clip video').forEach((v) => {
+    if (still) v.controls = true;
+    else v.addEventListener('click', () => { if (v.paused) { delete v.dataset.paused; v.play(); } else { v.dataset.paused = '1'; v.pause(); } });
+    seen.observe(v);
+  });
+</script>

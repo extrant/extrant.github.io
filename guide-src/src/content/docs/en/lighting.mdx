@@ -1,0 +1,44 @@
+---
+title: 'Lighting: pick a setup'
+description: 'Works without a photo: one click lights your character.'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+Click **Lighting** in the main window's left navigation to open the lighting window (a separate window you can keep next to the main window).
+**It works without recognizing a photo**: enter GPose, select a character and click a setup to light it. Lights are placed relative to the
+character and the camera.
+
+![Lighting](../../../assets/en/tut-lighting.png)
+
+<Clip name="light-rigs" alt="Click a setup to light the character; the right side shows where the lights go" width={1338} height={930} />
+
+The window has three parts from top to bottom: setups → light list → the selected light.
+
+## Setups
+
+- Tabs: **Portrait** (Loop, Rembrandt, Butterfly, Split, Three-point, ID photo…), **Cinematic** (Low key, Neon tubes, Film noir, Teal & orange,
+  Concert…), **Scenes** (Golden hour, Moonlight, Adventurer's campfire, Rainy neon street, Cathedral window, Police lights, Thunderstorm, Disco…),
+  **Experimental** (shows how to use the new fixtures) and **Mine** (your own setups) - more than 50 built in. The ball on each card shows how the
+  setup lights a face; the search box on the right finds setups by name or description.
+- **Match the photo**: estimates where the key light comes from, how hard it is, how warm or cool, and the light ratio from the shading on the
+  face in the main window's photo, and places the lights to match. Without a face it uses the bare skin on the body, and with little bare skin it
+  forces a rough estimate from the shading on the clothes. The first click per photo takes a few seconds.
+- **Photo colors**: keeps the lights where they are and only recolors them from the photo; if the photo's background isn't dark, a background
+  light aimed behind the character is added.
+- **Overall brightness** and **Warm / cool** under the cards change every light; **More** adds light distance, fill (lower fill gives a higher
+  light ratio; turn it down when the scene itself is already bright) and "Reset to default". Right-click a slider to reset just that one.
+- On the **Mine** tab, type a name and click "Save as my setup" to keep the current lights (including per-light changes) for any map or spot.
+
+## Light list
+
+One row per light: the eye turns it on or off, the swatch is its color, its type follows the name, and the number is its brightness (drag left /
+right, double-click to type). The crosshair is **Solo** (light only this one to see its effect); "…" restores or deletes the light (changed lights
+get a * after their name). Click a row to adjust that light below.
+
+- **Add light**: key, fill, rim, hair light, kicker, top light, under light, catchlight, background, ambient or color accent, plus ready-made
+  fixtures: **Light tube**, **Softbox**, **Beauty dish**, **Hard spotlight**, **Window light** and **Practical light** (desk lamps, lanterns).
+  With no lights yet you can start from scratch one light at a time. With several people the light goes to the set chosen under "Adjust"
+  (every set when adjusting all sets together).
+- **Reset whole setup**: goes back to how the setup was when applied. Lights built from scratch have no original until you save them as your
+  own setup; after that, resetting goes back to the saved version.

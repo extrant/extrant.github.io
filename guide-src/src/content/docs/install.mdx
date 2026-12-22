@@ -1,0 +1,22 @@
+---
+title: '安装插件和后端'
+description: '需要准备什么，插件和识别后端各怎么装。'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+你需要：
+
+- 装好 Dalamud 并启用 **[Brio](https://github.com/Etheirys/Brio)** 的 FF14
+- **Posegraph 后端**：下载 [Posegraph-Installer.zip](https://github.com/extrant/Posegraph/releases/download/backend-components-1/Posegraph-Installer.zip)，解压后双击 `Install-Posegraph.bat`，按提示选安装位置（**路径只用英文**，比如 `D:\Posegraph-Backend`）、计算方式和网络方式，等它装完（约 3~6GB）。国内网络选「中国网络」；显卡会自动识别并推荐计算方式。详见 [安装脚本说明](https://github.com/extrant/Posegraph/blob/main/installer/README.md)
+- 用显卡识别要 NVIDIA 显卡或支持 ROCm 的 AMD 显卡（RX 9000 系、RX 7900 / 7800 / 7700 等）、可用显存约 3GB；没有也能用 CPU（每张约 10~20 秒）
+
+安装插件：
+
+<Steps>
+
+1. 游戏里输入 `/xlsettings` → **实验性** → 自定义插件仓库，添加`https://raw.githubusercontent.com/extrant/DalamudPlugins/main/pluginmaster.json`，勾选并保存。
+2. 插件管理器里搜索 **Posegraph** 并安装。
+3. 输入 `/posegraph` 打开主窗口。第一次打开会弹出更新日志，按住「按住关闭」按钮即可关掉。
+
+</Steps>

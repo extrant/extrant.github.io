@@ -1,0 +1,41 @@
+---
+title: 'Edit the pose in game'
+description: 'Drag control points right on the character.'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+When a recognized pose is almost right, you don't have to fix it on the small stick figure of the 3D tab: drag points on the
+character right in the game. Enter GPose, select the character and click **Edit in game** at the top of the **3D tab**. A set of
+dots (control points) appears on the character and the editor panel opens in the main window. An illustrated tutorial opens the
+first time (hold its button for 5 seconds to close it); open it again any time with **Tutorial**.
+
+![Editor panel](../../../assets/en/tut-editor.png)
+
+## Control points
+
+- **Blue** are hands and feet: drag one and the whole arm / leg follows (IK). **Green** are elbows and knees: which way they bend.
+  **White** are pelvis, waist, chest, neck and head: waist / chest / neck / head turn toward the mouse, the pelvis moves the whole body.
+  **Purple** are shoulders and toes.
+- Selecting a hand shows its five finger points: drag a fingertip toward the palm to curl, outward to straighten. Selecting the head
+  or neck shows the gaze point; drag it to change where the eyes look.
+- The **neck** point (below the back of the head) turns only the neck and the head follows; the **head** point turns neck and head
+  together. If this character has Brio's "Face control" on, the game turns head, neck and gaze toward the camera every frame and
+  your changes get turned back: switch it off in Brio first.
+- A dot turning yellow / red means the joint is beyond the usual range of game animations; tick "Keep within normal range" to limit it.
+
+## Controls
+
+<Clip name="editor-drag" alt="Hold the hand and drag; the whole arm follows" width={996} height={390} />
+
+- **Click** to select (an orange ring appears), **press and drag** for free mode. Hold Shift while dragging for fine control;
+  right-click cancels the drag.
+- With a point selected press **G to move** or **R to rotate**, then move the mouse; left-click or Enter confirms, right-click or Esc
+  cancels. You can type a number: centimeters for moving, degrees for rotating (e.g. R, Z, 9, 0 turns 90° around Z).
+- **P** pins the selected hand / foot (square marker; it stays put when the body moves; both feet are pinned by default), **M** mirrors
+  this side to the other, "Symmetric editing" moves both sides together. **Esc** deselects.
+- The row at the top of the main window: **Done** (green), **Undo / Redo**, **Discard** (red), **Tutorial**. Undo / redo are buttons
+  only, not Ctrl+Z: Brio uses Ctrl+Z too and would undo your free camera.
+- Click **Done** when finished: the edits are saved into this image's correction (joint rotations, the whole-body position and the
+  gaze) and come back the next time you open it. **Discard** (click twice) throws away all edits of this session and puts the
+  character back.

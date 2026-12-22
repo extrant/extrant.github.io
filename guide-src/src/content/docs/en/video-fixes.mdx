@@ -1,0 +1,24 @@
+---
+title: 'Correct a video motion'
+description: 'Fix a frame or a stretch on the timeline.'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Fix what recognition got wrong (fingers especially) by hand; corrections are saved in the clip and kept when rebuilding for another race. Open "Timeline corrections" below the player:
+
+<Steps>
+
+1. Pause on the frame to fix and move bones directly in **Brio**.
+2. The panel says "The pose at x s was changed in Brio"; click **Keep as correction** and that frame becomes a keyframe (a diamond on the track). "Revert" discards the change.
+3. Select a keyframe to change its "Range": **Ease in and out** (over the transition time on each side: fully corrected close to the keyframe, then blending back to the original motion)
+   or **Hold to next** (held until the next keyframe of these bones). You can also remove the correction on a single bone.
+4. **Copy correction** copies the selected keyframe's change, which follows the original motion wherever you paste it; **Copy pose** copies how a bone group looks on the current frame
+   (left hand, right hand, both hands, arms, head and neck, whole body) and pastes it as is - use this when you need the same hand gesture many times.
+5. **Paste to current frame**, or mark a range with "In" and "Out" and **Paste to range**: held across the range, fading out after the out point.
+6. On the track, click empty space to jump to that frame, drag a diamond to move it, right-click a diamond to copy or delete it; undo if you change your mind, redo if you undid too much.
+
+</Steps>
+
+Each change only rebuilds the affected frames (a few dozen frames take a second or two). The first correction after opening an older clip rebuilds the whole clip once to read the character's current bone lengths.
+Face bones and helper bones such as shoulders and elbows can't be kept (helper bones follow the main bones automatically).

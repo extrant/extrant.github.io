@@ -1,0 +1,34 @@
+---
+title: 'Your first pose'
+description: 'From a photo to your character in that pose.'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. Enter GPose and select the character to pose (or pick one from the dropdown in the Recognize page's second row).
+2. Drop an image on the **Image** tab, or click the dashed area to pick one from the library. The first recognition loads
+   the model (about 10–20 s); after that it takes a few seconds per image. Recognized images are cached and reopen instantly.
+3. Check the overlay: **green** is the skeleton recognized from the photo, **orange** is the FF14 skeleton for your race.
+   If they roughly line up, you're good.
+4. Click **Apply** (▶) at the bottom left and the pose is on your character.
+
+</Steps>
+
+![Recognition result](../../../assets/en/tut-image.png)
+
+The result (this one also used "Match camera" below, so the camera matches the photo too):
+
+![After applying](../../../assets/ingame-wall.jpg)
+
+Tips:
+
+- For illustrations choose **Tuning → Preset → Illustration**; it tones down exaggerated head and neck proportions.
+- Images dropped on the main window are not added to the library automatically; click "Save to library" at the top of the Recognize page if you want to keep them.
+
+## What next
+
+- The pose is close but something is off: check the [hints](../hints/), then use the [sliders](../tuning/).
+- You want the shot to look like the photo too: [match the photo's camera](../camera/).
+- You want to know where everything is: [the main window](../main-window/).

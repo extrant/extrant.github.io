@@ -1,0 +1,35 @@
+---
+title: 'Editor: axis lock and angles'
+description: 'Move or rotate along one axis, and read or type angles.'
+---
+
+import Clip from '../../../components/Clip.astro';
+
+Learn the basics in [Edit the pose in game](../editor/) first; come back here when you need precision.
+
+## Axis lock and direction guides
+
+During G or R, press **X / Y / Z** to lock an axis. A direction guide is then drawn:
+
+- **The first press is the global axis (solid line)**: X is the character's left / right, Y up / down, Z front / back, no matter how
+  the bone is tilted.
+- **Pressing the same key again uses the bone's own axis (dashed line)**: it follows the bone's orientation, e.g. twisting the wrist
+  along the forearm. A third press unlocks.
+- A guide line runs across the screen, and next to the point the three directions of that set of axes are drawn (red X, green Y,
+  blue Z); the locked one has an arrow and a "+" on its positive side, with a label saying which kind of axis it is.
+
+![Axis lock: global or the bone's own](../../../assets/en/tut-editor-help.png)
+
+<Clip name="editor-rotate" alt="G shows how far you moved, R shows how many degrees you turned" width={996} height={390} />
+
+## Reading and typing angles
+
+<Clip name="editor-angles" alt="The angles you see and type after selecting a point" width={996} height={390} />
+
+- While rotating, a circle is drawn around the point and the filled wedge is the angle turned, labeled in degrees; while moving, a
+  dashed line goes back to the start with the distance in cm. Next to the mouse you also see how much X / Y / Z changed.
+- With a point selected, **Rotate X / Y / Z** in the panel are the bone's current angles (relative to its parent bone; X first, then Y,
+  then Z). Drag a number left / right to adjust it or Ctrl+click to type; it can be undone like R.
+
+The editor saves into the image's correction through the backend: after a plugin update click **Update backend** in Settings,
+otherwise the gaze and the whole-body position can't be saved.

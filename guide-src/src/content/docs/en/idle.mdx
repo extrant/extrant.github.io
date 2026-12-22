@@ -1,0 +1,26 @@
+---
+title: 'Turn a pose into an idle'
+description: 'Use an image as your standing, sitting or dozing idle.'
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Turns the pose of a library image into an idle that loops while your character stands, sits or dozes, saved as a Penumbra mod
+(Penumbra required). It uses the image's saved correction, so fine-tune it on the 3D / Tuning tabs first.
+
+![Convert to idle](../../../assets/en/tut-idle.png)
+
+<Steps>
+
+1. Right-click the image in the library and choose **Convert to idle…**.
+2. Pick the **Type** (standing / chair sit / ground sit / doze) and the **Slot**: "default" is the one used without `/cpose`, the numbers are the `/cpose` variations.
+3. Tick the races to **build for** (male and female separately); your current character's race has a *. Some races borrow another race's animation for a slot, and the window tells you which race changes too.
+4. Click **Preview position**: the side / front views on the right loop the motion, grey is the original animation and teal the result. Scroll to zoom, drag to pan, double-click to reset; "Preview zoom" only exaggerates the motion in the preview so the breathing is visible.
+5. Adjust the position if needed: **forward / back, up / down, left / right** (cm) move the body, **lean, turn, tilt** (degrees) rotate it around the pelvis. Sitting and lying poses put the pelvis where the original animation has it (so they sit on the chair); standing poses are put on the floor automatically.
+6. **How much each part follows the original**: 0% holds the pose, 100% moves like the original. By default only the torso breathes and arms, legs and pelvis stay still (the original's arm swings and weight shifts look odd on another pose and make the feet slide).
+7. Enter a **Mod name** and click **Build and enable**. A taken name makes a new "Name 2"; saving the same image again overwrites the mod you just made; tick "Add to an existing mod with the same name" to collect several slots in one mod.
+
+</Steps>
+
+Switch to that pose in game (use `/cpose` for standing) to see it. In Penumbra the mod has one group per race and one option per slot, so each can be turned on or off or deleted.
+Facial expressions aren't part of the idle; other players only see it through a sync plugin such as Mare.
