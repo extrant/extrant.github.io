@@ -1,0 +1,634 @@
+{
+  "tagline": {
+    "zh": "照片和插画一键变成 Brio 姿势",
+    "en": "Turn photos and illustrations into Brio poses"
+  },
+  "entries": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-22",
+      "title": {
+        "zh": "新增「表情」页和自动构图，识别更稳，修掉一批丢数据、卡死的问题",
+        "en": "New Expression page and Auto compose, steadier recognition, and a round of data-loss and freeze fixes"
+      },
+      "items": {
+        "zh": [
+          "新增「表情」页：从另一张图只取表情，换到角色脸上，身体姿势不动；能调强度、分项和左右翻转，结果可以存进图库的「表情」分类",
+          "构图页新增「自动构图」：按角色现在的姿势自动选景别、角度和焦距，并避开墙；不喜欢就点「换一个」，「还原镜头」随时放回去",
+          "识别：手腕更稳；大图和半身俯拍也能找到地面扶正；补上贴身双人照里漏掉的人；跪坐、俯卧时脚不再被拧转",
+          "新增提示：肢体被挡住、姿势是猜的，俯拍没能扶正（可一键扶正），手在照片里太小",
+          "灯光、复刻镜头、片段播放补上角色身高：以前身高偏离默认的角色，灯和镜头会偏",
+          "和 Brio 配合：Brio 里有残留的 IK 或旧调整时，套姿势不再歪；「在 Brio 里改了骨骼」不再误报；「还原」回到第一次应用前的姿势",
+          "不再丢数据：重算片段不会盖掉同名片段，撤销不会串片段，编辑到一半退出 GPose 会自动存进修正，图库索引损坏能从备份恢复，后端更新失败会换回旧版",
+          "不再卡死：端口被占、视频识别时后端断线、声音设备出错",
+          "灯光方案可以按卡片或按钮显示；存自己的方案会带上整体亮度和冷暖；剪切板能直接粘贴浏览器和资源管理器里复制的图片",
+          "这次后端也要更新。以前识别过的图要点「重新识别」，才会用上新的识别效果"
+        ],
+        "en": [
+          "New Expression page: takes only the expression from another image and puts it on your character without touching the body; strength, per-part switches and mirroring, and results can be saved to the \"Expression\" category of the library",
+          "New \"Auto compose\" on the Composition page: picks the framing, angle and focal length for the current pose and avoids walls; \"Try another\" gives a different shot and \"Restore camera\" puts the camera back",
+          "Recognition: steadier wrists; large images and half-body shots from above now find the ground and are straightened; people missed in close two-person photos are picked up; feet no longer twist when kneeling or lying face down",
+          "New hints: a limb is hidden and its pose is a guess, a shot from above could not be straightened (one click fixes it), the hands are too small in the photo",
+          "Lighting, camera matching and clip playback now account for the character's height; lights and camera used to be off for characters far from the default height",
+          "Brio: poses no longer come out bent when Brio still has old IK or adjustments on the character; no more false \"bones changed in Brio\" notices; \"Restore\" returns to the pose from before the first apply",
+          "No more lost data: recalculating a clip no longer overwrites another with the same name, undo stays with its own clip, leaving GPose in the middle of an edit saves it as a correction, a damaged library index is restored from a backup, and a failed backend update goes back to the old version",
+          "No more getting stuck when the port is taken, the backend drops during video recognition, or the sound device fails",
+          "Lighting setups can be shown as cards or buttons; your own setups keep overall brightness and warmth; the clipboard accepts images copied from browsers and File Explorer",
+          "The backend needs updating this time. For images you recognized before, use \"Recognize the current image again\" to get the new recognition"
+        ]
+      }
+    },
+    {
+      "version": "0.9.5",
+      "date": "2026-12-20",
+      "title": {
+        "zh": "修正截图时游戏崩溃（DirectX 致命错误）/ 卡死，截图加「兼容模式」",
+        "en": "Fix game crashes (DirectX fatal error) and freezes when taking screenshots; new screenshot compatibility mode"
+      },
+      "items": {
+        "zh": [
+          "修正截图时游戏偶尔弹「DirectX 出现了致命错误」后闪退、或者卡死：截图、转向、存 PNG 有几步会在后台线程上动游戏的 DirectX，碰上游戏正在绘制就会出事。现在这些都从游戏主线程发起，转向、编码 PNG 改在内存里做",
+          "截图选项里的「ReShade 兼容」改名「兼容模式」：从屏幕上拷最终画面，完全不经过游戏的 DirectX，ReShade 的效果也会截进去。截图还崩的话就打开它（需要窗口或无边框模式；以前勾过的照样开着）",
+          "图库缩略图、从剪贴板粘贴图片、HEIC 等格式转换、导出到 Brio 姿势库的预览图也改成同样的做法，避免同样的崩溃"
+        ],
+        "en": [
+          "Fixed the game occasionally crashing with \"DirectX fatal error\" or freezing when taking a screenshot: a few steps of capturing, rotating and saving touched the game's DirectX from a background thread, which goes wrong if the game is drawing at that moment. They now start on the game's main thread, and rotating and PNG encoding happen in memory",
+          "\"ReShade compatible\" in the screenshot options is now \"Compatibility mode\": it copies the final image from the screen without going through the game's DirectX at all, and ReShade effects are included. Turn it on if screenshots still crash (needs windowed or borderless mode; it stays on if you had it ticked)",
+          "Gallery thumbnails, pasting images from the clipboard, converting formats like HEIC and the preview image when saving to the Brio pose library work the same way now, avoiding the same crash"
+        ]
+      }
+    },
+    {
+      "version": "0.9.4",
+      "date": "2026-12-18",
+      "title": {
+        "zh": "修正：Brio 比 Posegraph 晚加载时主窗口一直闪、日志刷屏",
+        "en": "Fix: main window flickering and log spam when Brio loads after Posegraph"
+      },
+      "items": {
+        "zh": [
+          "Brio 还没加载完时，Posegraph 每秒去要一次角色列表都会报错（Brio.GetAllActors.V3 was not registered yet），主窗口跟着闪、Dalamud 日志刷满。现在 Brio 没准备好就当作暂时没有角色，等 Brio 加载完自动恢复"
+        ],
+        "en": [
+          "While Brio was still loading, Posegraph asked it for the actor list every second and got an error each time (Brio.GetAllActors.V3 was not registered yet), so the main window flickered and the Dalamud log filled up. Now it treats Brio as having no actors yet and picks them up once Brio is ready"
+        ]
+      }
+    },
+    {
+      "version": "0.9.3",
+      "date": "2026-12-10",
+      "title": {
+        "zh": "撤销改成按钮（不再和 Brio 抢 Ctrl+Z），编辑器加「颈」",
+        "en": "Undo is buttons only (no more Ctrl+Z clash with Brio); neck point in the editor"
+      },
+      "items": {
+        "zh": [
+          "Posegraph 不再用 Ctrl+Z / Ctrl+Y：Brio 也用 Ctrl+Z 撤销，选中自由镜头时按一下镜头就跳回去了。撤销、重做都改成点按钮（编辑器、调整、灯光、遮罩、视频时间轴）",
+          "「在游戏里编辑」顶上一排改成：完成（绿）｜撤销 重做（显示还能撤几步）｜放弃修改（红，连点两次才放弃）｜教程",
+          "新增「颈」控制点（后脑下方）：只转脖子，头跟着走；「头」还是脖子和头一起转",
+          "选中头、颈、视线时提示：Brio 里开着「面部控制」的角色，头、颈、视线会被游戏每帧转回去，先在 Brio 里关掉"
+        ],
+        "en": [
+          "Posegraph no longer uses Ctrl+Z / Ctrl+Y: Brio uses Ctrl+Z for its own undo, and with the free camera selected one press threw your camera back. Undo / redo are buttons now (editor, tuning, lighting, masks, video timeline)",
+          "The \"Edit in game\" top row is now: Done (green) | Undo, Redo (shows how many steps are left) | Discard (red, click twice) | Tutorial",
+          "New \"Neck\" control point (below the back of the head): turns only the neck and the head follows; \"Head\" still turns neck and head together",
+          "Selecting head, neck or gaze shows a hint: if Brio's \"Face control\" is on for the character, the game turns head, neck and gaze back every frame, so switch it off in Brio first"
+        ]
+      }
+    },
+    {
+      "version": "0.9.2",
+      "date": "2026-12-10",
+      "title": {
+        "zh": "修正：笔记本上后端开着却显示「后端离线」、更新后端自动回滚",
+        "en": "Fix: \"Backend offline\" on laptops and backend updates rolling back"
+      },
+      "items": {
+        "zh": [
+          "修正笔记本（尤其独显休眠的）上后端明明开着、插件一直显示「后端离线」：后端每次回应状态都要现查一次显卡（nvidia-smi），笔记本上要好几秒，插件只等 2 秒就当成离线。现在插件最多等 10 秒，后端也改成用缓存、后台刷新，状态马上回",
+          "同一个原因也让「更新后端」误判新版启动失败、自动回滚到旧版。更新到这个插件版本后，到设置页点后端版本旁边的云朵下载按钮再更新一次即可",
+          "后端开着但没回应时，状态点会写明「端口上的后端没有回应」；后端还在启动时识别会提示「稍等几秒」，不再一律报离线",
+          "插件自动更新后 Posegraph HTTP 端口偶尔被上一个实例占着（conflicts with an existing registration）：现在会自动重试几次"
+        ],
+        "en": [
+          "Fixed \"Backend offline\" on laptops (especially with a sleeping dGPU) while the backend was running: the backend ran nvidia-smi on every status check, which can take several seconds on a laptop, and the plugin gave up after 2 s. The plugin now waits up to 10 s, and the backend answers from a cache refreshed in the background",
+          "The same issue made the backend update think the new backend failed to start and roll back. After updating the plugin, click the cloud download button next to the backend version in Settings again",
+          "When the backend is running but not responding, the status dot now says so; while it is still starting, recognizing asks you to wait a few seconds instead of reporting offline",
+          "After an automatic plugin update the Posegraph HTTP port was sometimes still held by the previous instance (conflicts with an existing registration); it now retries a few times"
+        ]
+      }
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026-12-10",
+      "title": {
+        "zh": "修正：后端已经开了，插件还报「后端离线」",
+        "en": "Fix: \"Backend offline\" while the backend was already running"
+      },
+      "items": {
+        "zh": [
+          "主窗口关着或折叠时，插件不再检查后端：自己开了后端（比如运行 Start-Backend.bat）之后从图库打开图片、批量识别，会误报「后端离线」。现在不管主窗口开没开都会检查",
+          "识别时如果记着的状态是离线，先显示「连接后端…」再查一次，连上了就接着识别，确实没开才报离线",
+          "离线提示改成「点左下角的状态点启动后端」（0.9.0 起后端开关在主窗口导航最下面的状态点里）"
+        ],
+        "en": [
+          "With the main window closed or collapsed the plugin stopped checking the backend, so after starting the backend yourself (for example with Start-Backend.bat), opening an image from the library or batch recognizing said \"Backend offline\". It is now checked whether or not the main window is open",
+          "If the backend looks offline when recognizing, the plugin shows \"Connecting to the backend…\" and checks again first; it only reports offline when the backend really isn't running",
+          "The offline message now points to the status dot at the bottom left (since 0.9.0 the backend controls are there)"
+        ]
+      }
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "title": {
+        "zh": "主窗口左侧导航；灯光窗口重排、53 套方案，在游戏画面里直接摆灯",
+        "en": "Main window side navigation; reorganized lighting with 53 setups, and lights you drag in the game view"
+      },
+      "items": {
+        "zh": [
+          "主窗口改成左侧导航：识别、角色、构图、视频四页都在主窗口里切换，也能「弹出」成独立窗口（标题栏的按钮放回来）；灯光、图库还是独立窗口（导航上带 ↗）。窗口拉窄时导航只剩图标",
+          "状态点：导航最下面的一个点汇总 Brio、GPose、IVCS、后端、显存、内存，直接写出最要紧的问题（缺 Brio、后端离线、显存紧张、可更新……）；点开看每一项的详情，启动 / 停止后端、预加载 / 卸载模型",
+          "多人图识别出 2 个以上的人时，导航的「角色」上出现黄色标记提示去合并；设置页分成常用 / 识别 / 识别后端 / 关于与支持，写明哪些设置下次加载模型才生效；构图页分组，截图选项收进齿轮；视频页按 ①②③ 三步排",
+          "即使不用动作识别，灯光也能单独用：灯光窗口重排成「选方案 → 灯的列表 → 选中的这盏灯」，常用属性直接显示，其余收进「光的形状」「图案」「动态与高级」三个折叠区；跟随、打光范围、照谁移到齿轮里",
+          "方案分人像 / 电影感 / 情景 / 实验 / 我的五页，可以搜索，卡片上的小球预览打在脸上的样子。新增 42 套（三点光、证件照、黑色电影、青橙、演唱会、冒险者篝火、雨夜霓虹街、教堂彩窗、警灯、雷暴、迪斯科……），内置共 53 套",
+          "新的灯：灯管（LED 灯条、霓虹灯管，可调长度和横竖）；「照多远」选线性 / 平方 / 立方衰减；面光可以旋转、斜着射出去；每盏灯可以让场景物体也投影子（实验）、关掉高光。「添加灯」里新增按器材配好的灯具：灯管、柔光箱、雷达罩、硬光聚光灯、窗光、实用灯",
+          "在画面里摆灯：点灯光窗口的手指按钮，直接在游戏画面上拖灯绕着脸转，按住 Shift 拖改远近，拖菱形改灯头朝向（滚轮留给游戏）",
+          "新动态：交替频闪（同一套的几盏轮流亮，警灯红蓝交替）、闪电（隔几秒来一阵连闪）。会快速闪光，界面里有光敏性癫痫提醒",
+          "遮罩片窗口分成「挑图案」「调片子」两页，更小，自动摆在灯光窗口旁边并记住位置；自定义图片里的 GIF 可以「播放动图」，像投影仪一样投出去",
+          "修正：Ctrl+点击滑杆输入数字时输入框被收起；灯光窗口在某些高度下界面来回抖动"
+        ],
+        "en": [
+          "The main window now has a side navigation: Recognize, Characters, Composition and Video are pages of the main window and can be popped out into their own windows (a title bar button puts them back); Lighting and Library stay separate windows (marked ↗). A narrow window shows icons only",
+          "Status dot: one dot at the bottom of the navigation sums up Brio, GPose, IVCS, the backend, VRAM and RAM and names the most important problem (No Brio, Backend offline, low VRAM, an update available…); click it for details and to start / stop the backend or preload / unload the model",
+          "When a group photo has two or more people, \"Characters\" in the navigation gets a yellow mark pointing to Merge; Settings are grouped into General / Recognition / Recognition backend / About & support and say which changes need the model to reload; the Composition page is grouped with screenshot options under a cog; the Video page follows three numbered steps",
+          "Lighting works on its own, even without pose recognition: the lighting window is now setups → light list → the selected light, with the common properties shown directly and the rest in the Light shape, Pattern and Effects and advanced folds; follow, light area and light who moved under the cog",
+          "Setups are sorted into Portrait / Cinematic / Scenes / Experimental / Mine with search, and each card shows a ball previewing the light on a face. 42 new setups (Three-point, ID photo, Film noir, Teal & orange, Concert, Adventurer's campfire, Rainy neon street, Cathedral window, Police lights, Thunderstorm, Disco…), 53 built in",
+          "New lights: light tubes (LED strips and neon tubes, with length and orientation); Reach picks linear / square / cubic falloff; flat lights can rotate and throw the beam at a slant; each light can let scenery cast shadows (experimental) or turn off specular highlights. Add light has ready-made fixtures: Light tube, Softbox, Beauty dish, Hard spotlight, Window light and Practical light",
+          "Place lights on screen: with the pointing-hand button in the lighting window, drag lights right in the game view to circle the face, Shift+drag to change the distance and drag the diamond to aim them (the mouse wheel stays with the game)",
+          "New effects: Alternating strobe (the lights of a set take turns, like red and blue police lights) and Lightning (a burst of flashes every few seconds). They flash quickly, and the window warns about photosensitive epilepsy",
+          "The gobo window is smaller, split into Pick a pattern and Adjust the slide, and places itself next to the lighting window and remembers where you move it; a custom GIF can be played like a projector (Play GIF)",
+          "Fixes: Ctrl+click to type a slider value closed the input box; the lighting window jittered at some heights"
+        ]
+      }
+    },
+    {
+      "version": "0.8.1",
+      "date": "2026-12-07",
+      "title": {
+        "zh": "灯光自选颜色、遮罩片：给灯加上窗户、百叶、树影等投影图案",
+        "en": "Custom light colors and gobos: cast window, blind and leaf patterns with your lights"
+      },
+      "items": {
+        "zh": [
+          "灯光颜色：「逐盏调整」里的「颜色」可选色温或自选颜色；「照片配色」下面的色块点一下就套到选中的灯",
+          "遮罩片（gobo）：聚光灯和面光可以挂一张图案片，投出窗户、彩绘玻璃、百叶、树影光斑等形状。内置精选 33 张，另有更多游戏贴图；也能放自己的图片（白色透光、黑色挡光，彩色图投出彩色光）。在「逐盏调整」的「遮罩片（实验）」里选，左边的按钮打开遮罩片窗口（文档\\Posegraph\\Gobos 放自己的图片）",
+          "片子放在灯和人之间，调它不改灯本身：位置（离灯远近，离灯越近图案越大越虚）、宽 / 高（米，可锁比例）、挪动、旋转、上下翻 / 左右翻（绕片子自己的中线翻，「立起来」一键和地面垂直、「对着光」归零）、虚化（模拟灯面大小）、片子透光、平铺、片子外面挡光",
+          "图层：主图上可以再叠一张图，27 种 Photoshop 混合模式（在下拉里指着就先预览）、不透明度，叠加图有自己的大小、位置、旋转、反色、平铺；两层可互换",
+          "遮罩片窗口左边有 3D / 平面预览：3D 里看片子在光路里的位置和投到人身上的样子；平面预览里拖动挪片子（或叠加图）、滚轮改大小、右键回中。缩略图右键选换主图还是叠加图",
+          "关掉「跟随镜头」时，换遮罩片或重新摆灯，灯按套方案时的镜头摆，不再跟着现在的镜头挪位置"
+        ],
+        "en": [
+          "Light color: \"Color\" in \"Adjust each light\" can be a color temperature or any color you pick; click a swatch under \"Photo colors\" to apply it to the selected light",
+          "Gobos: spot and area lights can carry a pattern slide that casts windows, stained glass, blinds, dappled leaves and more. 33 curated patterns plus more game textures, or your own images (white lets light through, black blocks it, colors cast colored light). Pick one under \"Gobo (experimental)\" in \"Adjust each light\"; the button on its left opens the gobo window (put your own images in Documents\\Posegraph\\Gobos)",
+          "The slide sits between the light and the character, so adjusting it never changes the light itself: position (closer to the light = bigger and softer pattern), width / height in meters (ratio can be locked), offset, rotation, vertical / horizontal tilt (around the slide's own center lines; \"Stand up\" makes it vertical to the ground, \"Face light\" resets it), blur (simulated light size), slide transmission, tiling, and blocking light outside the slide",
+          "Layers: stack a second image on the main one with 27 Photoshop blend modes (hover a mode in the list to preview it) and opacity; the overlay has its own size, position, rotation, invert and tiling, and the two layers can be swapped",
+          "3D / flat preview on the left of the gobo window: 3D shows where the slide sits in the beam and what lands on the character; in the flat preview drag to move the slide (or the overlay), scroll to resize, right-click to recenter. Right-click a thumbnail to choose main image or overlay",
+          "With \"Follow camera\" off, changing a gobo or re-placing the lights keeps them placed for the camera you had when applying the setup, instead of moving with the current camera"
+        ]
+      }
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-11-11",
+      "title": {
+        "zh": "在游戏里直接摆姿势：姿势编辑器、方向提示、手部吸附",
+        "en": "Pose right in the game: pose editor, direction guides, hand snapping"
+      },
+      "items": {
+        "zh": [
+          "3D 页新增「在游戏里编辑」：GPose 里直接拖角色身上的控制点摆姿势——手脚 IK、肘膝朝向、腰胸头转向、骨盆平移、手指弯曲、视线；G 移动 / R 旋转，X / Y / Z 锁轴（再按一次换成骨骼自身的轴），可直接输入数字；钉住、镜像、对称编辑、撤销重做。点「完成」存进这张图的修正",
+          "方向提示：锁轴时画出贯穿画面的辅助线（全局实线、骨骼自身虚线）和这组轴的三个方向，箭头指着正方向，写明是角色的左右 / 上下 / 前后还是骨骼自身的轴",
+          "旋转时节点周围画圈、扇形填充转过的角度并写上度数；移动时虚线连着起点、写着移了多少厘米；鼠标旁显示 X / Y / Z 各改了多少",
+          "面板里显示选中骨骼的 X / Y / Z 角度，按住拖动调整或 Ctrl+单击直接输入",
+          "手部吸附：拖手靠近身体（自己或别人）时手掌贴上去、手指顺着表面弯，不穿进身体；「贴到部位…」（实验）点一下身上的地方手就贴过去，只在你粗摆的基础上做小修正，肘自然下垂；够不着或要拧着才够得着时不动并说明原因",
+          "第一次用编辑器时弹出图文教程（按住 5 秒关闭），之后在 3D 页点「教程」随时再看",
+          "新增交流与赞助入口：主窗口工具栏的爱心、设置页「关于与支持」、更新日志顶部的 QQ 群 / 爱发电按钮。所有功能都免费，赞助纯属自愿",
+          "视频动作平滑时骨长不再变短（快速转动处前臂、手掌以前会被平滑「抄近路」缩短）"
+        ],
+        "en": [
+          "New \"Edit in game\" on the 3D tab: pose the character in GPose by dragging control points on the body — IK for hands and feet, elbow / knee direction, waist / chest / head turning, pelvis moving, finger curling, gaze; G to move / R to rotate, X / Y / Z axis lock (press again for the bone's own axis), typed values; pin, mirror, symmetric editing, undo / redo. \"Done\" saves into this image's corrections",
+          "Direction guides: with an axis locked, a guide line runs across the screen (global solid, the bone's own dashed) and the three directions of that set of axes are drawn, with an arrow on the positive side and a label saying whether it's the character's left / right, up / down, front / back or the bone's own axis",
+          "While rotating, a circle with a filled wedge shows the angle turned in degrees; while moving, a dashed line goes back to the start with the distance in cm; next to the mouse you see how much X / Y / Z changed",
+          "The panel shows the selected bone's X / Y / Z angles; drag to adjust or Ctrl+click to type",
+          "Hand snapping: drag a hand near a body (yours or someone else's) and the palm settles on it with the fingers following the surface, without sinking in. \"Place on body part…\" (experimental) places the hand on a clicked spot as a small refinement of your rough pose, with the elbow hanging naturally; when the spot is out of reach or needs a twisted arm it doesn't move and tells you why",
+          "An illustrated tutorial opens the first time you use the editor (hold 5 seconds to close); open it again any time with \"Tutorial\" on the 3D tab",
+          "Community & support: a heart in the main toolbar, \"About & support\" in Settings, and QQ group / Afdian buttons at the top of the changelog. Everything is free; support is entirely optional",
+          "Smoothing video motion no longer shortens bones (fast turns used to shrink forearms and hands)"
+        ]
+      }
+    },
+    {
+      "version": "0.7.7",
+      "date": "2026-11-06",
+      "title": {
+        "zh": "复刻镜头：竖图横拍、焦距可改、一次对准",
+        "en": "Camera matching: portrait in landscape, adjustable focal length, lines up in one go"
+      },
+      "items": {
+        "zh": [
+          "复刻镜头点开有「普通 / 顺旋 / 逆旋」：拍竖图时游戏照常横屏，镜头侧倒 90°，竖照片能占满画面（不用开 ReShade 竖屏模式，SSAO、景深照常）；构图框和原图参考跟着躺下来，截图自动转回正的",
+          "照片焦距可以改：复刻镜头旁边显示识别用的焦距，猜得不对时（贴脸特写、白底棚拍常被猜成广角）选 24～135mm 或自己填，按新焦距重新识别并记住；照片带 EXIF 焦距时自动用它",
+          "复刻镜头更准：跳过游戏的镜头过渡，并按实际误差自动修正到对上为止，不用再多点几次",
+          "复刻镜头跟着调整页的「整体旋转」一起转：转人把动作摆正后，构图仍和照片一致",
+          "构图框用照片比例时也能强制横构图 / 竖构图（照片会被裁掉一部分）",
+          "视频窗口去掉了「录成视频」（和 ReShade 冲突）；选音乐的按钮挪到「放音乐」旁边"
+        ],
+        "en": [
+          "Match camera now offers \"Normal / Roll right / Roll left\": for portrait shots the game stays in landscape and the camera rolls 90°, so a portrait photo fills the screen (no ReShade portrait mode needed, SSAO and depth of field work as usual); the framing guide and photo reference lie down with it, and screenshots are turned back upright",
+          "The photo's focal length can be changed: the focal length used for recognition is shown next to Match camera; when it's wrong (close-ups and plain studio backdrops are often guessed too wide), pick 24–135mm or type one in and the photo is recognized again with it and remembered. A photo's EXIF focal length is used automatically",
+          "More accurate camera matching: it skips the game's camera transition and corrects itself from the measured error until it lines up, so no more clicking several times",
+          "Camera matching follows the Adjust tab's whole-body rotation: after rotating the person to fix the pose, the framing still matches the photo",
+          "With the photo ratio, the framing guide can be forced to landscape or portrait (part of the photo gets cropped)",
+          "Removed \"Record video\" from the video window (it conflicts with ReShade); the music picker moved next to \"Play music\""
+        ]
+      }
+    },
+    {
+      "version": "0.7.5",
+      "date": "2026-11-04",
+      "title": {
+        "zh": "姿势转 idle：把图片姿势做成站着、坐着、打盹时的待机动作",
+        "en": "Pose to idle: turn an image's pose into a standing, sitting or dozing idle"
+      },
+      "items": {
+        "zh": [
+          "转换为 idle：图库里右键一张图「转换为 idle…」，选类型（站立 / 坐椅子 / 坐地上 / 打盹）和 /cpose 槽位、要生成的种族（男女分开勾），用这张图保存的修正按各种族骨架算好姿势，存成 Penumbra 模组并在自己的合集里启用",
+          "保留原版的呼吸起伏：骨盆、脊椎、胸和肩、头颈、手臂、手指、腿、其他各部位跟着原版动多少可以单独调（默认只让躯干呼吸，手脚不乱动、脚不滑）",
+          "动作预览：侧视 / 正视实时播放生成后的动作和原版对比，滚轮缩放、拖动平移；位置可以前后、上下、左右偏移，整体可以前后倾、转身、侧倾。坐、躺默认把骨盆放在原版动作的位置，坐得上椅子",
+          "模组可以自己命名，重名时自动新建「名字 2」；同一张图调完再存覆盖刚才那个，也可以勾选加进已有的同名模组",
+          "精简了一批太长的悬停提示"
+        ],
+        "en": [
+          "Convert to idle: right-click an image in the library → \"Convert to idle…\", pick the type (standing / chair sit / ground sit / doze), the /cpose slot and the races (male and female listed separately). The pose is computed for each race's skeleton with the image's saved correction, saved as a Penumbra mod and enabled in your collection",
+          "Keeps the original breathing: how much the pelvis, spine, chest and shoulders, head and neck, arms, fingers, legs and the rest follow the original idle can be set separately (by default only the torso breathes, so hands don't wave and feet don't slide)",
+          "Motion preview: side / front views play the result live against the original, with scroll zoom and drag pan; offset the body forward / back, up / down, left / right and rotate it (lean, turn, tilt). Sitting and lying poses put the pelvis where the original animation has it, so they sit on the chair",
+          "Name the mod yourself; a taken name makes a new \"Name 2\". Saving the same image again overwrites the mod you just made, or tick to add to an existing mod with the same name",
+          "Shortened a number of overly long tooltips"
+        ]
+      }
+    },
+    {
+      "version": "0.7.4",
+      "date": "2026-11-03",
+      "title": {
+        "zh": "后端一键安装 / 更新脚本（按显卡自动选 NVIDIA / AMD / CPU 版）；修复 AMD 显卡识别报错",
+        "en": "Backend installer / updater (picks the NVIDIA / AMD / CPU build for your GPU); fixed recognition errors on AMD GPUs"
+      },
+      "items": {
+        "zh": [
+          "后端改用一键安装脚本：下载 Posegraph-Installer.zip 解压后双击 Install-Posegraph.bat。自动识别显卡，选 NVIDIA CUDA 12.8 / 12.6（GTX 900 / 10 系等老显卡）、AMD ROCm（RX 9000、RX 7900 / 7800 / 7700 等）或 CPU；记住上次的位置；装完游戏没开时自动填好插件设置。不再提供 4GB 的一键包下载",
+          "更新 / 修复已有的后端（包括以前下载的一键包）：再运行安装脚本选这个文件夹，逐个核对文件，只补缺的、换不对的；换了显卡也这样换计算方式",
+          "修复 AMD 显卡（ROCm）识别时报 500：深度图模型在 ROCm 版 PyTorch 上加载失败；以后深度图出错时这张图改为不用深度照常识别",
+          "识别出错时显示真正的原因（原来只显示「Internal Server Error」）；设置页「后端日志」加了「复制日志」按钮；权重文件不完整时提示再运行安装脚本修复；后端要换运行环境时改为提示运行安装脚本"
+        ],
+        "en": [
+          "The backend is now installed with the installer: download Posegraph-Installer.zip, unpack it and double-click Install-Posegraph.bat. It detects your GPU and picks NVIDIA CUDA 12.8 / 12.6 (older cards such as GTX 900 / 10 series), AMD ROCm (RX 9000, RX 7900 / 7800 / 7700 and others) or CPU, remembers your last location, and fills in the plugin settings when the game isn't running. The 4 GB backend package is no longer offered",
+          "Update / repair an existing backend (including a previously downloaded package): run the installer again and choose that folder; every file is checked and only missing or wrong pieces are replaced. Changing GPUs works the same way",
+          "Fixed recognition failing with 500 on AMD GPUs (ROCm): the depth model failed to load with the ROCm build of PyTorch. If depth fails from now on, that image is recognized without depth instead",
+          "Recognition errors now show the actual cause (previously just \"Internal Server Error\"); \"Backend log\" in Settings has a \"Copy log\" button; an incomplete weights file tells you to run the installer again to repair it; a backend that needs a new runtime now points you to the installer"
+        ]
+      }
+    },
+    {
+      "version": "0.7.3",
+      "date": "2026-11-03",
+      "title": {
+        "zh": "自己加灯（轮廓光、头发光等预设）、恢复默认、撤销 / 重做；支持 AMD 显卡",
+        "en": "Add your own lights (rim, hair light and other presets), reset to default, undo / redo; AMD GPU support"
+      },
+      "items": {
+        "zh": [
+          "自己加灯：「逐盏调整」和 3D 布光窗口里点「添加灯」，选主光、补光、轮廓光（两侧）、头发光、侧光、顶光、底光、眼神光、背景光、环境光、彩色点缀；还没打光时也能从空白开始一盏盏加。灯可以删掉。多人时加到「调哪一套」选中的那一套（选「所有套一起调」就每套都加）",
+          "恢复默认：整体亮度、冷暖、灯距、补光有「恢复默认」按钮，右键滑杆单独恢复；每盏灯可以恢复成方案里的样子（改过的灯名字后面带 *）；「整套恢复原样」去掉逐盏的改动、加删的灯、单独调过的套。从空白开始加的灯存成自己的方案后，原样就是存的那一份",
+          "撤销 / 重做（Ctrl+Z / Ctrl+Y）：灯光窗口和 3D 布光（改参数、拖灯、加删灯、换方案都算）、主窗口调整页和 3D 页（调整值、关节偏移）、视频时间轴（补上了重做）",
+          "支持 AMD 显卡（ROCm）识别（感谢 Richard_Zhou）：没有 nvidia-smi 时改用 Windows 的显卡接口读显存，AMD、Intel 显卡也能显示可用显存；按源码方式装 ROCm 版 PyTorch 后，AMD 显卡能用显卡识别。一键包仍是 NVIDIA（CUDA），AMD 显卡用一键包时照旧走 CPU"
+        ],
+        "en": [
+          "Add your own lights: click \"Add light\" in \"Adjust each light\" or the 3D lighting window and pick key, fill, rim (either side), hair light, kicker, top, under light, catchlight, background, ambient or color accent; with no lights yet you can start from scratch one light at a time. Lights can be removed. With several people the light goes to the set chosen under \"Adjust\" (every set when adjusting all sets together)",
+          "Reset to default: overall brightness, warmth, distance and fill have a \"Reset to default\" button, and right-clicking a slider resets just that one; each light can go back to how it was in the setup (changed lights get a * after their name); \"Reset whole setup\" discards per-light changes, added and removed lights and separately adjusted sets. Lights built from scratch get an original once you save them as your own setup",
+          "Undo / redo (Ctrl+Z / Ctrl+Y): the lighting and 3D lighting windows (settings, dragging lights, adding and removing lights, switching setups), the main window's Tuning and 3D tabs (tuning values, joint offsets), and the video timeline (redo added)",
+          "AMD GPU (ROCm) support for recognition (thanks to Richard_Zhou): without nvidia-smi, VRAM is read through the Windows graphics interfaces, so AMD and Intel GPUs show free VRAM too; with a source install of the ROCm build of PyTorch, AMD GPUs can recognize on the GPU. The one-click package is still NVIDIA (CUDA), so AMD GPUs run on the CPU there as before"
+        ]
+      }
+    },
+    {
+      "version": "0.7.2",
+      "date": "2026-11-01",
+      "title": {
+        "zh": "多人打光：人散开的大场景也都照得到；图库排序",
+        "en": "Lighting several people, even spread out in large scenes; library sorting"
+      },
+      "items": {
+        "zh": [
+          "多人打光：灯光窗口新增「照谁」——单人；一组（勾选的人当成一组，一套灯拉远、光斑放宽罩住所有人）；每人一套（每个人身上各摆一套，主光在同一侧，灯的范围收紧到主要照自己）；自动（约 2.5 米内的人合用一套，远的另起一套）。人散开的大场景里，远处的角色也照得到。GPose 角色默认全部勾上，主窗口选的角色总是照",
+          "单独调某一套灯：多套灯时在「调哪一套」里选，或在 3D 布光里点那一套的灯，只改这一套、别的不变；单独调过的可以「恢复成和其他套一样」",
+          "图库排序：名称、改动时间（图片文件改过，或在 Posegraph 里存了修正、灯光，取最晚的）、添加时间，可切正序 / 倒序，记住上次的选择",
+          "修复：3D 布光窗口开着时，灯光窗口里「打光范围」等下拉框点开就关上"
+        ],
+        "en": [
+          "Lighting several people: the lighting window has a new \"Light who\" - one person; as a group (the ticked people as one group, one set of lights moved back and widened to cover everyone); each person (a set of lights on each person, key light on the same side, each set's range tightened to mostly light its own person); auto (people within about 2.5 m share a set, people further away get their own). Spread-out characters in large scenes are lit too. All GPose characters are ticked by default, and the character chosen in the main window is always lit",
+          "Adjust one set separately: with several sets, pick one under \"Adjust\" or click its lights in the 3D lighting view to change only that set; a separately adjusted set can go back to \"Same as the other sets\"",
+          "Library sorting: name, modified (when the image file changed or you saved corrections or lighting for it in Posegraph, whichever is latest), or added, ascending or descending, remembered between sessions",
+          "Fix: drop-downs such as \"Light area\" in the lighting window closed right after opening while the 3D lighting window was open"
+        ]
+      }
+    },
+    {
+      "version": "0.7.1",
+      "date": "2026-11-01",
+      "title": {
+        "zh": "补上视频找人要的人物检测组件",
+        "en": "Adds the person detection component that finding people in videos needs"
+      },
+      "items": {
+        "zh": [
+          "修复：老一键包没有人物检测组件（onnxruntime 和检测模型），视频里「找人」和逐帧跟踪用不了。在设置页点「更新后端」会自动补上（约 158MB）"
+        ],
+        "en": [
+          "Fix: older one-click packages lack the person detection component (onnxruntime and the detection models), so \"Find people\" and frame-by-frame tracking in videos didn't work. Click \"Update backend\" in Settings to add it (about 158 MB)"
+        ]
+      }
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-11-01",
+      "title": {
+        "zh": "视频动作：逐帧识别视频，在游戏里播放、修正、录制",
+        "en": "Video motion: recognize a video frame by frame, then play, correct and record it in game"
+      },
+      "items": {
+        "zh": [
+          "视频动作识别（测试）：工具栏的胶片按钮打开视频窗口。载入视频，拖到某一帧点「找人」再点选人物，选起止时间和帧率（5 / 10 / 15 / 30 帧每秒），后端逐帧识别动作、表情和原视频镜头的运动，存成片段（文档\\Posegraph\\Clips），在 GPose 里逐帧播放。识别时可以关掉窗口，完成后自动载入",
+          "两种镜头：「跟拍」角色原地不动，镜头按原视频的构图移动；「走动」角色按视频在场景里走（脚踩着地不打滑），机位可选原运镜、固定机位、平滑跟拍、定点摇镜，原视频镜头拍不到人的几段可以换成自动镜头",
+          "镜头整体调整：推近、变焦、上下左右平移、环绕、俯仰、侧倾，自动镜头的跟踪点（头 / 胸 / 腰 / 全身）和「全身入画」，每个片段各存一份",
+          "多人同场：画面上多选几个人（先点的是主角），每人配一个游戏角色，按视频里的站位一起播放，双人舞、拥抱、对练都行；抱紧时被挡住的人也跟得住",
+          "时间轴修正：暂停后在 Brio 里拖骨骼，点「收进修正」就成了这一帧的关键帧，前后按影响范围自动过渡（渐入渐出，或保持到下一个关键帧）；可以复制某个关键帧的改动，或当前帧一组骨骼的姿势（比如一只手的手势），贴到别的帧或一段区间；能撤销。改完只重算受影响的那几帧",
+          "播放时同步放原视频（或同名音频文件）的音乐，音乐当时钟不卡不重；片段可以逐帧录成视频，可配音乐",
+          "换种族、改体型自动重算：片段旁边存着识别原始数据，播放的角色种族或体型变了就按新骨架重算骨骼、站位、镜头和表情，不用重新识别",
+          "修复：灯光跟随角色时左右摇摆；重进 GPose 后视频播放器找不到角色"
+        ],
+        "en": [
+          "Video motion recognition (beta): the film button on the toolbar opens the video window. Load a video, scrub to a frame, click \"Find people\" and pick someone, choose the start, end and frame rate (5 / 10 / 15 / 30 fps); the backend recognizes the motion, facial expressions and the original camera movement frame by frame and saves a clip (Documents\\Posegraph\\Clips) that plays frame by frame in GPose. You can close the window while it works; the clip loads when it's done",
+          "Two camera modes: \"Follow\" keeps the character in place and moves the camera with the video's framing; \"Walk\" moves the character through the scene like in the video (feet stay planted), with original camera, fixed, smooth follow or pan shots, and an automatic camera for the parts where the original camera loses the person",
+          "Overall camera adjustments: dolly, zoom, shift, orbit, tilt and roll, plus the auto camera's tracking point (head / chest / hips / whole body) and \"Fit whole body\", saved per clip",
+          "Several people: pick several people in the frame (the first one is the lead), give each a game character, and they play together at the video's positions - couple dances, hugs, sparring; people hidden in a hug are kept track of",
+          "Timeline corrections: pause, move bones in Brio and click \"Keep as correction\" to make a keyframe on that frame; neighbouring frames blend by its range (ease in and out, or hold to the next keyframe). Copy a keyframe's change, or a bone group's pose on the current frame (for example a hand gesture), and paste it to another frame or a range; undo is available. Only the affected frames are rebuilt",
+          "Music from the video (or an audio file with the same name) plays along, with the music as the clock so it never stutters or repeats; clips can be recorded to video frame by frame, with music",
+          "Automatic rebuild for another race or body: the recognition data is kept next to the clip, so when the playing character's race or body changes the bones, positions, camera and expressions are rebuilt for the new skeleton without recognizing again",
+          "Fixes: lights swaying left and right while following the character; the video player losing the character after re-entering GPose"
+        ]
+      }
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-10-29",
+      "title": {
+        "zh": "照片同款灯光：照着照片打光、配色，全身也照得到",
+        "en": "Photo-matched lighting: light and color like the photo, full body included"
+      },
+      "items": {
+        "zh": [
+          "照片同款灯光：灯光窗口最上面的「照片同款」，按主窗口照片里人物脸上的明暗估出主光从哪来、软硬、冷暖和光比，照着摆灯。没有脸（没拍到头、背对、脸太小）时看身上露出的皮肤，皮肤也少时按衣服的明暗强制估（只当个大概）；光比接近 1:1 的照片换成正面柔光",
+          "照片配色：灯的位置不动，只按照片换颜色——主光用照片主光的颜色，补光和背后的灯用照片背景、环境的颜色；照片背景不暗时再加一盏照向身后的背景光。彩色灯、霓虹、彩色背景直接用 RGB，窗口里的色块显示取到的颜色",
+          "打光范围：脸 / 半身 / 全身，默认看游戏镜头拍到多少自动换（拍到脚是全身，拍到腰是半身）。范围大时灯离远一些、光斑放宽，全身照也整个人都照得到",
+          "灯跟着人走：Posegraph 给打光的角色换了姿势、或角色被挪动 / 转身后，灯自动重新摆（「跟随角色」开关，默认开）",
+          "灯光存进图库：「存进这张图」把现在的灯（逐盏改过的、整体微调都算）存进主窗口当前的图，以后给角色套这张图的姿势时一并恢复",
+          "动态灯效：逐盏调整里新增「动态」：闪烁、呼吸、环绕、变色，可调快慢和幅度；「烛光」方案默认火苗轻轻跳动",
+          "3D 布光改成贴在灯光窗口右边的独立窗口：宽度可以拖，点「3D 布光」展开 / 收起，点中任一个窗口两个一起前置；操作提示改到灯光窗口的标题栏；整体微调新增「补光」倍数",
+          "照片估光在后端算：在设置页点「更新后端」就能用（不用下载新组件）。每张照片第一次点约 3～7 秒（CPU），之后读缓存"
+        ],
+        "en": [
+          "Photo-matched lighting: \"Match the photo\" at the top of the lighting window estimates where the key light comes from, how hard it is, how warm or cool, and the light ratio from the shading on the face in the main window's photo, and places the lights to match. Without a usable face (head out of frame, facing away, face too small) it uses the bare skin on the body, and with little bare skin it forces a rough estimate from the shading on the clothes; photos with a light ratio close to 1:1 get a soft front light",
+          "Photo colors: keeps the lights where they are and only recolors them from the photo - the key takes the photo's key light color, fills and lights behind take the photo's background and ambient colors; if the background isn't dark, a background light aimed behind the character is added. Colored lights, neon and colored backdrops are used as RGB, and swatches in the window show the colors picked",
+          "Light area: face / half body / full body, switched automatically by how much the game camera shows (feet visible is full body, waist visible is half body). For larger areas the lights move further away and widen, so full-body shots are lit head to toe",
+          "Lights follow the character: when Posegraph changes the lit character's pose, or the character is moved or turned, the lights are placed again (\"Follow character\", on by default)",
+          "Lighting in the gallery: \"Save to this image\" stores the current lights (per-light changes and overall adjustments included) with the main window's image, and they are restored whenever that image's pose is applied",
+          "Light effects: a new \"Effect\" per light - flicker, pulse, orbit, color cycle - with speed and strength; the \"Candle\" setup flickers gently by default",
+          "3D lighting is now a separate window docked to the right of the lighting window: drag to resize its width, show or hide it with \"3D lighting\", and clicking either window brings both to the front; status messages moved to the lighting window's title bar; a new \"Fill\" multiplier",
+          "Photo lighting is computed by the backend: click \"Update backend\" in Settings to use it (no new components to download). The first click per photo takes about 3-7 s (CPU), later clicks are cached"
+        ]
+      }
+    },
+    {
+      "version": "0.5.1",
+      "date": "2026-10-29",
+      "title": {
+        "zh": "站姿更稳：找地面不误判、脚掌贴地",
+        "en": "Steadier stances: no false floors, feet flat on the ground"
+      },
+      "items": {
+        "zh": [
+          "找地面更准：只在看得见脚时找地面，并检查人确实站在那个面上。半身照、特写不会再把背景墙、衣服当成地面，人不会被扳歪（之前可能歪 17~68°）；俯拍等真有地面的照片照样扶正",
+          "脚掌贴地：修正了脚的静止姿态对应，站着的人不再脚尖翘起、只有脚后跟着地",
+          "新开关「踩地的脚放平」（调整页 → 站姿，默认开）：踩在地上的脚换成游戏里平放的样子，只转脚、不动腿；踮脚、勾脚这类明显故意的不会动",
+          "深度图更省：分辨率调到 1200 块，结果基本不变（30 张照片对比，地面判断完全一致），显存峰值从约 1.4GB 降到约 0.75GB，CPU 模式从约 3 秒降到约 1 秒",
+          "后端更新照样会检查并补齐面捕、深度图组件；从 0.4.0 及更早版本升级的，在设置页点「更新后端」一次装好",
+          "改了识别相关的设置：已识别过的图片读的是缓存，点工具栏的「重新识别当前图片」按钮才会用上新的找地面和深度图"
+        ],
+        "en": [
+          "Better floor detection: the floor is only searched for when the feet are visible, and the person must actually stand on it. Half-body shots and close-ups no longer mistake a background wall or clothing for the floor and get tilted (previously by 17–68°); photos with a real floor, such as high-angle shots, are still straightened",
+          "Feet flat on the ground: the feet's rest pose is now matched correctly, so standing characters no longer tilt their toes up and touch the ground with the heel only",
+          "New \"Flatten planted feet\" option (Tuning → Stance, on by default): feet standing on the ground are laid flat like in game, turning only the foot and leaving the legs alone; clearly deliberate tiptoe or flexed feet are kept",
+          "Lighter depth: the depth model runs at 1200 tokens with practically the same results (identical floor decisions on 30 test photos); peak VRAM drops from about 1.4 GB to about 0.75 GB, CPU mode from about 3 s to about 1 s",
+          "Backend updates still check for and add the face capture and depth components; updating from 0.4.0 or earlier needs one click on \"Update backend\" in Settings",
+          "Recognized images come from the cache: use the toolbar's \"Recognize the current image again\" button to apply the new floor detection and depth settings"
+        ]
+      }
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-10-28",
+      "title": {
+        "zh": "面部表情、灯光、构图截图与更快的识别",
+        "en": "Facial expressions, lighting, framing & screenshots, faster recognition"
+      },
+      "items": {
+        "zh": [
+          "后端更新会自动补齐新功能要的组件（面捕约 64 MB、深度图约 400 MB）：老一键包在设置页点一次「更新后端」就行，不用重新下载整个一键包。下载慢可以填下载加速前缀，断了重试时已下好的组件不用重下",
+          "面部表情（测试）：照片里的表情换算成游戏的脸部骨骼——闭眼、眯眼、挑眉、嘴角、张嘴、歪嘴、视线都按照片的实际幅度还原，最多到游戏里这块脸能动的极限。第一次用要在游戏里输入 /posegraph facedump 导出一次游戏表情数据（一两分钟）",
+          "分项权重：眼睑、眉毛、嘴部、下巴、视线可以分开调，哪一块不像就单独调哪一块（调整页「面部表情」里，默认展开）",
+          "头部朝向跟脸：用面捕修正头的朝向，低头、侧脸的角度更准（默认一半，调整页「面部表情」里的「头部跟脸」滑条，不开表情也生效）",
+          "Brio 改动收进图库：应用姿势后在 Brio 里手动改了骨骼，主窗口会提示「检测到在 Brio 里改了 N 根骨骼」，点「收进修正并存进图库」就变成这张图的修正，下次打开自动套上，改别的调整值重新应用时也不会被冲掉",
+          "灯光：工具栏灯泡按钮，一键给当前角色打光（11 套方案），灯跟着脸和镜头摆；独立的 3D 灯光视图里可以拖动、旋转每盏灯，单独看某一盏或关掉某一盏",
+          "构图与截图：构图框（横竖构图、遮暗框外、三分线等参考线）、等效全画幅焦距、按原图比例一键适配，可叠加原图做参考；一键截图直接存进 Posegraph",
+          "复刻镜头更稳：按帧等镜头稳定，低帧率时不再偶尔复刻歪；宽幅照片的视场角更准",
+          "深度图（MoGe-2）：识别时顺带估计镜头焦距和地面，人物站位、镜头复刻更准；设置页「深度辅助识别」可以关掉（关掉更快、更省显存）",
+          "识别更快：移植 Fast SAM 3D Body，单人识别约快一倍（GPU 约 0.6 秒，设置页「快速识别」）",
+          "3D 页：骨骼旋转环（像 Brio 一样选轴直接拖）；右键 / 中键拖动平移视图",
+          "调整页新增「整体旋转 / 位移」：整个人歪了、要抬高放低时用",
+          "并行识别（实验）：批量识别时按显存余量开几路同时识别，失败自动退回逐张",
+          "修复：图库图片多时缩略图可能把游戏冲崩；连本机后端不再走系统代理；后端解码不了的图片改用 Windows 解码重试；3D 页底部勾选框被切掉一截、英文界面下拉框文字被截断",
+          "合并模式（一张图多人）还在打磨，这一版先关着，下个版本开放"
+        ],
+        "en": [
+          "Backend updates now add the components new features need (face capture about 64 MB, depth about 400 MB): older one-click packages just click \"Update backend\" once on Settings, no need to download the whole package again. Set a download prefix if it's slow; finished components aren't downloaded again when you retry",
+          "Facial expressions (beta): the photo's expression is turned into the game's face bones. Eyes closing or squinting, brows, mouth corners, open or crooked mouths and gaze follow the photo's actual amount, up to what each part of the face can move in game. The first time, type /posegraph facedump in game to export the game's expression data once (a minute or two)",
+          "Per-part weights: eyelids, brows, mouth, jaw and gaze can be tuned separately, so you only adjust the part that looks off (under Facial expressions on the Tuning tab, expanded by default)",
+          "Head follows face: face capture corrects the head direction, so tilted and turned heads are more accurate (half by default; the \"Head follows face\" slider under Facial expressions, works even with expressions off)",
+          "Keep Brio edits in the library: if you change bones in Brio after applying, the main window says how many bones you changed; \"Keep as correction and save to library\" stores them with the image, so they come back next time and re-applying after other tweaks no longer wipes them",
+          "Lighting: the light bulb on the toolbar lights the current character in one click (11 setups) and keeps the lights placed relative to the face and camera; a separate 3D lighting view lets you drag and rotate each light, solo it or mute it",
+          "Framing & screenshots: a framing box (landscape or portrait, dim outside, thirds and other guides), equivalent full-frame focal length, one-click fit to the photo's aspect, an optional photo overlay for reference, and one-click screenshots saved into Posegraph",
+          "Steadier camera matching: waits for the camera by frames, so low frame rates no longer occasionally match it crooked; wide photos get a more accurate field of view",
+          "Depth (MoGe-2): recognition also estimates the camera focal length and the floor, making placement and camera matching more accurate; turn off \"Depth-assisted recognition\" on Settings for speed and less VRAM",
+          "Faster recognition: ported from Fast SAM 3D Body, single-person recognition is about twice as fast (about 0.6 s on GPU, \"Fast recognition\" on Settings)",
+          "3D tab: rotation rings on bones (pick an axis and drag, like Brio); pan the view with the right or middle mouse button",
+          "Tuning tab: new \"Whole-body rotation / offset\" for when the whole person leans or needs raising or lowering",
+          "Parallel recognition (experimental): batch recognition runs several at once based on free VRAM and falls back to one by one on failure",
+          "Fixes: library thumbnails could crash the game with many images; the local backend no longer goes through the system proxy; images the backend can't decode are retried via Windows; the 3D tab's bottom checkbox was cut off and dropdown text was truncated in English",
+          "Merge mode (several people in one image) is still being polished and stays off in this version; it opens in the next one"
+        ]
+      }
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-10-26",
+      "title": {
+        "zh": "拆分模式、辅助视角与新界面",
+        "en": "Split mode, extra views and a new look"
+      },
+      "items": {
+        "zh": [
+          "角色列表（拆分模式）：GPose 里的多个角色各绑一张图，一键全部应用；某个角色要细调时点「编辑」切到主窗口",
+          "辅助视角：给一张图挂上同一动作其他角度的图（最好是约 90° 的侧面），自动融合修正单张图猜不准的前后深度；主图里看到的姿势不会被改动",
+          "辅助视角在图库右键菜单里管理（从文件、剪切板添加，或把选中的图挂上来），不占用图库网格；文件名为「主图名-1」的图导入时自动挂上",
+          "批量识别只加载一次模型：主图连同辅助视角、全部应用、批量队列都更快（模型设置为“识别后立即释放”时尤其明显）",
+          "全新的界面主题与排版：深灰底、青蓝强调色；工具栏分三行，默认窗口大小下不再裁切",
+          "新增更新日志窗口（就是这个），在设置页可以随时再打开",
+          "调整页的数值（幅度、手部补偿、站姿、辅助骨）随「保存修正」存进每张图；新图片都从默认值开始，不再沿用上一张图调过的值。调整页顶部也有保存按钮，有未保存的修改时会提示",
+          "窗口变窄或英文界面下，放不下的文字以「…」结尾、悬停显示全文；底部状态按宽度换行"
+        ],
+        "en": [
+          "Character list (split mode): bind one image to each GPose character and apply them all at once; click Edit to fine-tune one in the main window",
+          "Extra views: attach images of the same pose from other angles (a ~90° side view is best). They are fused automatically to fix the front/back depth a single image can't tell, without changing the pose you see in the main image",
+          "Manage extra views from the library's right-click menu (add from files or the clipboard, or attach selected images); they don't clutter the library grid. Images named \"main-1\" are attached automatically on import",
+          "Batch recognition loads the model only once: main image plus extra views, Apply all and the batch queue are all faster (most noticeable with \"release after recognition\")",
+          "New theme and layout: dark gray with a teal accent; the toolbar now uses three rows and no longer gets cut off at the default window size",
+          "New changelog window (this one); reopen it any time from Settings",
+          "Tuning values (amplitude, hand compensation, stance, helper bones) are saved with each image via \"Save correction\"; new images start from the defaults instead of the last image's values. The Tuning tab now has the save button too and shows when there are unsaved changes",
+          "Text that doesn't fit in a narrow window or in English ends with \"…\" and shows in full on hover; the status line wraps"
+        ]
+      }
+    },
+    {
+      "version": "0.3.10",
+      "date": "2026-10-26",
+      "title": {
+        "zh": "图库与女性骨架",
+        "en": "Image library and female skeletons"
+      },
+      "items": {
+        "zh": [
+          "图库窗口：导入（多选、文件夹、拖放、剪切板）、文件夹 / 标签 / 收藏分类、重命名、移动、删除到回收站",
+          "识别结果按图片内容缓存，再次打开不用重新识别；批量识别队列",
+          "3D 页「保存修正」：手动偏移和调整参数跟着图片走，打开时自动恢复",
+          "存到 Brio 姿势库（带预览图和标签）",
+          "女性骨架适配；膝、肘、肩辅助骨规则按游戏内采样更新",
+          "拖到主窗口的图不再自动存入图库，识别后由你决定是否存入（按内容查重，附带 3D 修正）",
+          "导入、剪切板读取的思路来自 uiharuayako 的 PR"
+        ],
+        "en": [
+          "Library window: import (multi-select, folders, drag & drop, clipboard), organize with folders, tags and favorites, rename, move, delete to the Recycle Bin",
+          "Recognition results are cached by image content, so reopening an image doesn't rerun the model; batch recognition queue",
+          "\"Save correction\" on the 3D tab: manual offsets and tuning travel with the image and are restored when it is opened",
+          "Save to the Brio pose library (with preview and tags)",
+          "Female skeleton support; knee, elbow and shoulder helper bone rules updated from in-game sampling",
+          "Images dropped on the main window are no longer added to the library automatically; you choose after recognition (deduplicated by content, with 3D corrections)",
+          "Import and clipboard ideas from uiharuayako's PR"
+        ]
+      }
+    },
+    {
+      "version": "0.3.9",
+      "date": "2026-10-26",
+      "title": {
+        "zh": "多角色与 IVCS",
+        "en": "Multiple characters and IVCS"
+      },
+      "items": {
+        "zh": [
+          "切换角色不再重置该角色在 Brio 里的姿势，每个角色的状态单独记住",
+          "角色列表只列人形角色，过滤宠物、坐骑等",
+          "检测 IVCS：没加载时把手指第三节的弯曲折算到第二节，状态栏显示 IVCS 图标",
+          "修复多次换种族后骨长错乱",
+          "许可证改为 MIT"
+        ],
+        "en": [
+          "Switching characters no longer resets their Brio pose; each character's state is remembered separately",
+          "The character list only shows humanoid characters (no pets, mounts, etc.)",
+          "IVCS detection: without IVCS, the third finger joint's bend is folded into the second; IVCS icon in the status bar",
+          "Fixed bone lengths going wrong after changing race several times",
+          "License changed to MIT"
+        ]
+      }
+    },
+    {
+      "version": "0.3.7",
+      "date": "2026-10-25",
+      "title": {
+        "zh": "GPose 体验改进",
+        "en": "GPose improvements"
+      },
+      "items": {
+        "zh": [
+          "GPose 里始终显示界面；进入 GPose 时自动打开的界面在退出时自动关闭",
+          "换种族后自动重新读取参考姿势并重新应用",
+          "调整值按预设自动保存",
+          "加入插件图标"
+        ],
+        "en": [
+          "The UI always shows in GPose; a window opened automatically on entering GPose closes when you leave",
+          "After a race change the reference pose is reread and reapplied automatically",
+          "Tuning values are saved per preset",
+          "Plugin icon"
+        ]
+      }
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-10-25",
+      "title": {
+        "zh": "后端自动更新",
+        "en": "Backend self-update"
+      },
+      "items": {
+        "zh": [
+          "一键包用户可以在设置页直接更新后端"
+        ],
+        "en": [
+          "Backend package users can update the backend from Settings"
+        ]
+      }
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-10-25",
+      "title": {
+        "zh": "首个公开版本",
+        "en": "First public release"
+      },
+      "items": {
+        "zh": [
+          "从照片或插画识别人物姿势，经 Brio 应用到 GPose 角色",
+          "支持全部可玩种族、复刻照片镜头、调整滑杆、导出 .pose",
+          "低显存 / CPU 模式"
+        ],
+        "en": [
+          "Recognize the pose in a photo or illustration and apply it to your GPose character through Brio",
+          "All playable races, camera matching, tuning sliders, .pose export",
+          "Low-VRAM / CPU mode"
+        ]
+      }
+    }
+  ]
+}

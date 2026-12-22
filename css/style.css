@@ -209,6 +209,7 @@ body[data-nav="ink"] .nav { color: var(--night); }
 .work-note { margin-top: 2.2rem; }
 .work-note p { margin: 0 0 1.15em; font-size: 1rem; line-height: 1.95; letter-spacing: .04em; opacity: .88; }
 .work-note a { display: inline-block; margin-top: .9rem; padding-bottom: .35em; border-bottom: 1px solid currentColor; font-family: var(--f-label); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; }
+.work-note a + a { margin-left: 2.2rem; }
 @media (max-width: 760px) {
   .lightbox { overflow-y: auto; place-items: start center; }
   .work { grid-template-columns: 1fr; }
