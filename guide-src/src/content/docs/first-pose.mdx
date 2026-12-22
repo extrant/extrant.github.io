@@ -4,6 +4,7 @@ description: '四步，把一张照片里的姿势摆到你的角色身上。'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../components/Clip.astro';
 
 <Steps>
 
@@ -14,7 +15,9 @@ import { Steps } from '@astrojs/starlight/components';
 
 </Steps>
 
-![识别结果](../../assets/zh/tut-image.png)
+<Clip name="first-pose" alt="从图库拖一张图进来，等两条线出现，点左下角的应用" width={1424} height={780} />
+
+图上方的两个勾，可以分别显示或隐藏绿线和橙线。
 
 第一次识别要加载模型，约 10～20 秒；之后每张几秒。识别过的图再打开不用等。
 

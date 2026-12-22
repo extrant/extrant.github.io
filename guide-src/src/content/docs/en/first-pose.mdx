@@ -4,6 +4,7 @@ description: 'Four steps from a photo to your character in that pose.'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../../components/Clip.astro';
 
 <Steps>
 
@@ -14,7 +15,9 @@ import { Steps } from '@astrojs/starlight/components';
 
 </Steps>
 
-![Recognition result](../../../assets/en/tut-image.png)
+<Clip name="first-pose" alt="Drag an image in from the library, wait for the two lines, then click Apply at the bottom left" width={1424} height={780} />
+
+The two checkboxes above the image show or hide the green and orange lines.
 
 The first recognition loads the model, about 10–20 s; after that it takes a few seconds per image. Recognized images reopen instantly.
 

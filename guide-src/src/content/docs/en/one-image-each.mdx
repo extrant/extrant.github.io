@@ -4,6 +4,7 @@ description: 'Give each GPose character its own image and pose them all at once.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../../components/Clip.astro';
 
 <Steps>
 
@@ -13,7 +14,9 @@ import { Steps } from '@astrojs/starlight/components';
 
 </Steps>
 
-![Character list](../../../assets/en/tut-split.png)
+<Clip name="split" alt="Drag two images from the library onto two characters, then click Apply all" width={1424} height={660} />
+
+To pose just one of them, click **Apply** on that row.
 
 Each image uses its own saved correction, or the defaults if it has none. Extra views are fused automatically.
 

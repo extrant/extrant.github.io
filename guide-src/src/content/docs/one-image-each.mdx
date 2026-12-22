@@ -4,6 +4,7 @@ description: '给每个 GPose 角色各配一张图，一次全部摆好。'
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../components/Clip.astro';
 
 <Steps>
 
@@ -13,7 +14,9 @@ import { Steps } from '@astrojs/starlight/components';
 
 </Steps>
 
-![角色列表](../../assets/zh/tut-split.png)
+<Clip name="split" alt="从图库把两张图拖到两个角色的格子里，再点「全部应用」" width={1424} height={660} />
+
+只想应用其中一个，就点它那一行的 **应用**。
 
 每张图用它自己保存的修正，没存过就用默认值；挂了辅助视角的自动融合。
 
