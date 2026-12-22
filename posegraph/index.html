@@ -7,8 +7,11 @@
 <meta name="description" content="Posegraph 每个版本更新了什么">
 <meta name="theme-color" content="#ecebe5">
 <link rel="stylesheet" href="log.css">
+<script>/* 入场动画：带版本号的链接直接到那一版，不播；后退回来、系统设了减少动态效果也不播 */
+if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') document.documentElement.classList.add('intro');</script>
 </head>
 <body>
+<div class="gate" aria-hidden="true"><div class="half"><b>Posegraph</b></div><div class="half"><b>Posegraph</b></div><i></i></div>
 
 <header class="nav">
   <a class="brand" href="../#/">Siren</a>
@@ -24,12 +27,21 @@
 <section class="hero">
   <button class="hero-num" id="heroNum" type="button" aria-label="重新切一次"></button>
   <div class="hero-foot">
-    <h1>Posegraph<br><span data-t="log">更新日志</span></h1>
+    <div class="who">
+      <h1>Posegraph<br><span data-t="log">更新日志</span></h1>
+      <p data-t="what">把照片、插画里的姿势，搬到你的 FF14 角色身上。</p>
+    </div>
     <div class="now">
       <p><time id="nowDate"></time><span id="nowTitle"></span></p>
       <p class="btns"><a class="btn is-solid" href="https://github.com/extrant/Posegraph/releases/latest" target="_blank" rel="noopener" data-t="get">GitHub 下载</a><a class="btn" id="guide" href="https://github.com/extrant/Posegraph/blob/main/docs/tutorial/README.zh-CN.md" target="_blank" rel="noopener" data-t="guide">使用教程</a></p>
     </div>
   </div>
+  <nav class="jump" id="jump" aria-label="版本"></nav>
+</section>
+
+<section class="can">
+  <h2 data-t="can">现在能做什么</h2>
+  <ul id="can"></ul>
 </section>
 
 <section class="log">

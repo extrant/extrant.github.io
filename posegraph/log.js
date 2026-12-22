@@ -6,9 +6,20 @@
   const REMOTE = 'https://raw.githubusercontent.com/extrant/Posegraph/main/Posegraph/Changelog/changelog.json';   // 发版后自动是最新的
   const TUTORIAL = 'https://github.com/extrant/Posegraph/blob/main/docs/tutorial/';
   const T = {
-    zh: { log: '更新日志', get: 'GitHub 下载', guide: '使用教程', qq: 'QQ 群', open: '全部展开', close: '全部收起', other: 'English', doc: 'Posegraph 更新日志', cut: '重新切一次', fail: '日志没有加载出来，可以直接看 GitHub 发布页。', book: 'README.zh-CN.md' },
-    en: { log: 'Changelog', get: 'Download on GitHub', guide: 'Tutorial', qq: 'QQ group', open: 'Expand all', close: 'Collapse all', other: '中文', doc: 'Posegraph changelog', cut: 'Cut it again', fail: 'The changelog could not be loaded. See the releases on GitHub instead.', book: 'README.md' },
+    zh: { log: '更新日志', get: 'GitHub 下载', guide: '使用教程', qq: 'QQ 群', open: '全部展开', close: '全部收起', other: 'English', doc: 'Posegraph 更新日志', what: '把照片、插画里的姿势，搬到你的 FF14 角色身上。', can: '现在能做什么', times: n => n + ' 个版本', cut: '重新切一次', fail: '日志没有加载出来，可以直接看 GitHub 发布页。', book: 'README.zh-CN.md' },
+    en: { log: 'Changelog', get: 'Download on GitHub', guide: 'Tutorial', qq: 'QQ group', open: 'Expand all', close: 'Collapse all', other: '中文', doc: 'Posegraph changelog', what: 'Turns a photo or an illustration into a pose for your FFXIV character.', can: 'What it can do now', times: n => n + (n > 1 ? ' releases' : ' release'), cut: 'Cut it again', fail: 'The changelog could not be loaded. See the releases on GitHub instead.', book: 'README.md' },
   };
+  /* 现在能做什么：按上线先后排，点了到那一版。有大功能时在这里加一行 */
+  const CAN = [
+    ['0.3.0', '图片变姿势', '选一张照片或插画，姿势直接套到 GPose 角色上，所有可玩种族都能用。', 'Image to pose', 'Pick a photo or an illustration and the pose goes onto your GPose character. Works for every playable race.'],
+    ['0.6.0', '照片同款灯光', '看照片里的光从哪来、什么颜色，照着给角色打光。', 'Photo-matched lighting', 'Reads where the light in the photo comes from and its color, then lights your character the same way.'],
+    ['0.7.0', '视频变动作', '逐帧识别视频，在游戏里播放、修正，还能录下来。', 'Video to motion', 'Recognizes a video frame by frame, then plays, corrects and records it in game.'],
+    ['0.7.5', '姿势变待机动作', '把一张图的姿势做成站着、坐着或打盹时的待机动作。', 'Pose to idle', 'Turns a pose into your standing, sitting or dozing idle.'],
+    ['0.8.0', '在游戏里摆姿势', '直接拖角色的手脚、腰和手指，手靠近身体会自己贴上去。', 'Pose in the game', 'Drag hands, feet, waist and fingers right on the character. A hand near a body settles onto it.'],
+    ['0.9.0', '在画面里摆灯', '53 套现成方案，每盏灯都能在游戏画面里拖。', 'Lights in the game view', '53 ready-made setups, and every light can be dragged in the game view.'],
+    ['0.10.0', '只换表情', '从另一张图只取表情，身体姿势不动。', 'Expression only', 'Takes just the expression from another image and leaves the body pose alone.'],
+    ['0.10.0', '自动构图', '按现在的姿势选好景别、角度和焦距，不喜欢就换一个。', 'Auto compose', 'Picks framing, angle and focal length for the current pose. Not happy? Try another.'],
+  ];
   let store = null; try { store = localStorage.getItem('posegraph-log-lang'); } catch { /* 隐私模式 */ }
   let lang = T[store] ? store : /^zh/i.test(navigator.language) ? 'zh' : 'en';
 
@@ -50,7 +61,7 @@
       bits = next;
     }
     const id = 'n' + ++uid;
-    const body = cuts.length ? `<defs><g id="${id}">${ink}</g>${bits.map((b, i) => `<clipPath id="${id}-${i}"><path d="M${b.q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z"/></clipPath>`).join('')}</defs>`
+    const body = cuts.length ? `<defs><g id="${id}">${ink}</g>${bits.map((b, i) => `<clipPath id="${id}-${i}"><path d="M${b.q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z"/></clipPath>`).join('')}</defs><use class="whole" href="#${id}"/>`
       + bits.map((b, i) => `<g class="p${i === hot ? ' hot' : ''}" style="--dx:${b.dx.toFixed(2)}px;--dy:${b.dy.toFixed(2)}px"><g clip-path="url(#${id}-${i})"><use href="#${id}"/></g></g>`).join('') : ink;
     const t = document.createElement('template');
     t.innerHTML = `<svg class="num" viewBox="0 0 ${w} 140" aria-hidden="true">${body}</svg>`;
@@ -61,7 +72,9 @@
   /* 首屏的大数字：默认三刀，点一下换一种切法；鼠标左右移动时切口跟着开合 */
   const heroBox = $('#heroNum'), FIRST = [[.5, .5, -21, 23, 5], [.323, .52, 58, -15, 4], [.754, .417, -64, 12, 4]];
   let heroText = '';
-  const settle = svg => { if (reduced) svg.classList.add('is-cut'); else { svg.getBoundingClientRect(); setTimeout(() => svg.classList.add('is-cut'), 260); } };
+  const began = performance.now(), endIntro = () => { root.classList.remove('intro'); $('.num', heroBox)?.classList.add('is-cut'); };
+  if (root.classList.contains('intro')) { const stop = new AbortController(); const end = () => { stop.abort(); endIntro(); }; setTimeout(end, 2800); for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(t, end, { passive: true, signal: stop.signal }); }   // 动一下就跳过
+  const settle = svg => { if (reduced) svg.classList.add('is-cut'); else { svg.getBoundingClientRect(); setTimeout(() => svg.classList.add('is-cut'), root.classList.contains('intro') ? Math.max(260, 1500 - (performance.now() - began)) : 260); } };
   function heroCut(cuts, hot) { const svg = cut(heroText, cuts, hot); heroBox.replaceChildren(svg); settle(svg); }
   heroBox.addEventListener('click', () => {
     const r = Math.random, a = (r() < .5 ? -1 : 1) * (12 + r() * 20);
@@ -87,6 +100,9 @@
     root.lang = lang === 'zh' ? 'zh-CN' : 'en'; document.title = T[lang].doc;
     $$('[data-t]').forEach(e => { e.textContent = T[lang][e.dataset.t]; });
     $('#lang').textContent = T[lang].other; $('#guide').href = TUTORIAL + T[lang].book; heroBox.setAttribute('aria-label', T[lang].cut);
+    $('#can').replaceChildren(...CAN.map(([v, zh, zhText, en, enText]) => {
+      const li = el('li'), a = el('a'), z = lang === 'zh'; a.href = '#' + v; a.append(el('h3', '', z ? zh : en), el('p', '', z ? zhText : enText), el('span', '', v)); li.append(a); return li;
+    }));
     if (!data) return syncAll();
     const opened = new Set($$('.ver[open]').map(d => d.dataset.v)), first = !list.querySelector('.ver');
     const top = data.entries[0], key = v => String(v).split('.').slice(0, 2).join('.');
@@ -96,8 +112,9 @@
     for (const e of data.entries) { const k = key(e.version); groups.has(k) ? groups.get(k).push(e) : groups.set(k, [e]); }
     const oldest = [...groups.keys()].pop();
     list.textContent = '';
+    $('#jump').replaceChildren(...[...groups].map(([k, items]) => { const a = el('a'); a.href = '#' + k; a.append(el('b', '', k), el('span', '', T[lang].times(items.length))); return a; }));
     for (const [k, items] of groups) {
-      const sec = el('section', 'series'), h = el('h2'), box = el('div'), r = seeded(k); sec.id = 's' + k;
+      const sec = el('section', 'series'), h = el('h2'), box = el('div'), r = seeded(k); sec.id = k;
       const deg = (r() < .5 ? -1 : 1) * (13 + r() * 22);
       const svg = cut(k, k === oldest ? [] : [[.5, .5, deg, 24 + r() * 8, 6]], r() < .5 ? 0 : 1);   // 首发那一版是完整的，往后每版都切一刀
       if (first && !reduced) seen.observe(svg); else svg.classList.add('is-cut');
@@ -105,7 +122,7 @@
       h.setAttribute('aria-label', k); h.append(svg); sec.append(h, box);
       for (const e of items) {
         const d = el('details', 'ver'), s = el('summary'), a = el('a', 'no', e.version), ul = el('ul');
-        d.id = 'v' + e.version; d.dataset.v = e.version; a.href = '#v' + e.version; d.open = first ? e === top : opened.has(e.version);
+        d.id = d.dataset.v = e.version; a.href = '#' + e.version; d.open = first ? e === top : opened.has(e.version);
         s.append(a, el('h3', '', pick(e.title)), el('time', '', date(e.date)), el('i', 'mk'));
         for (const t of [].concat(pick(e.items) || [])) ul.append(line(t));
         d.append(s, ul); d.addEventListener('toggle', syncAll); box.append(d);
@@ -115,13 +132,15 @@
     syncAll();
   }
   function openHash(first) {
-    const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (!d) return;
+    const v = location.hash.slice(1).replace(/^[vs](?=\d)/i, '');       // #0.10.0 到那一版，#0.10 到整个大版本；以前的 #v0.10.0 也认
+    const d = document.getElementById(v) || (/^\d+\.\d+\./.test(v) && document.getElementById(v.split('.').slice(0, 2).join('.')));   // 还没有这一版就到它的大版本
+    if (!d || !d.matches('.ver, .series')) return;
     $$('.is-hit').forEach(x => x.classList.remove('is-hit'));
     if (d.matches('.ver')) { d.open = true; d.classList.add('is-hit'); }
     d.scrollIntoView({ behavior: first === true ? 'instant' : 'auto' });
   }
   addEventListener('hashchange', openHash);
+  document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); openHash(); } });   // 地址没变时再点一次也要能跳
   all.addEventListener('click', () => { const v = $$('.ver'), open = !v.every(d => d.open); v.forEach(d => { d.open = open; }); });
   $('#lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('posegraph-log-lang', lang); } catch { /* 隐私模式 */ } render(); });
 
