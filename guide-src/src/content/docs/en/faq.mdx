@@ -7,7 +7,15 @@ description: 'Find it by what you see.'
 
 ### It is slow, or there isn't enough VRAM
 
-Keep the device on Auto. With less than 3 GB of VRAM it uses the CPU, about 10–20 s per image; recognized images are cached and reopen instantly.
+Keep the device on Auto and the plugin plans around your free VRAM:
+
+| Free VRAM | How it recognizes |
+|---|---|
+| 3 GB or more | The whole model on the GPU, fastest |
+| 1.7–3 GB (NVIDIA) | The model runs on the GPU in parts: slightly slower, nearly the same result |
+| Less, or under 3 GB on AMD | The CPU, about 3–20 s per image depending on the CPU |
+
+Recognized images are cached and reopen instantly. Version 0.10.0 and earlier can't run in parts and use the CPU below 3 GB.
 
 Three more settings affect speed:
 
